@@ -1,6 +1,6 @@
 # Type Reference
 
-Complete reference for every exported type in `@smooth-corners/core`.
+Complete reference for every exported type in `@lisse/core`.
 
 All types are defined in [`packages/core/src/types.ts`](../packages/core/src/types.ts) unless otherwise noted.
 

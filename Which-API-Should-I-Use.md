@@ -11,7 +11,7 @@ Each framework package offers at least one way to apply smooth corners. This gui
 The component is the simplest way to use smooth corners in React. It always renders a wrapper `<div>` with `position: relative` around your content element.
 
 ```tsx
-import { SmoothCorners } from '@smooth-corners/react';
+import { SmoothCorners } from '@lisse/react';
 
 <SmoothCorners radius={20} as="section" className="card">
   <p>Content</p>
@@ -30,7 +30,7 @@ The hook gives you full control over the DOM structure. You provide your own ele
 
 ```tsx
 import { useRef } from 'react';
-import { useSmoothCorners } from '@smooth-corners/react';
+import { useSmoothCorners } from '@lisse/react';
 
 function Card() {
   const ref = useRef<HTMLDivElement>(null);
@@ -65,7 +65,7 @@ The Vue component conditionally renders a wrapper `<div>`. The wrapper is added 
 
 ```vue
 <script setup>
-import { SmoothCorners } from '@smooth-corners/vue';
+import { SmoothCorners } from '@lisse/vue';
 </script>
 
 <template>
@@ -86,7 +86,7 @@ The composable works with Vue template refs. No wrapper is created; you bring yo
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { useSmoothCorners } from '@smooth-corners/vue';
+import { useSmoothCorners } from '@lisse/vue';
 
 const el = ref(null);
 useSmoothCorners(el, { radius: 20, smoothing: 0.6 });
@@ -102,7 +102,7 @@ For effects, pass a wrapper ref and effects config:
 ```vue
 <script setup>
 import { ref, computed } from 'vue';
-import { useSmoothCorners } from '@smooth-corners/vue';
+import { useSmoothCorners } from '@lisse/vue';
 
 const el = ref(null);
 const wrapper = ref(null);
@@ -136,7 +136,7 @@ Svelte provides only an **action** -- there is no component wrapper. This is a d
 
 ```svelte
 <script>
-  import { smoothCorners } from '@smooth-corners/svelte';
+  import { smoothCorners } from '@lisse/svelte';
 </script>
 
 <div use:smoothCorners={{ radius: 20, smoothing: 0.6 }}>
@@ -167,7 +167,7 @@ The action's `update` method is called automatically when the parameter object c
 
 ```svelte
 <script>
-  import { smoothCorners } from '@smooth-corners/svelte';
+  import { smoothCorners } from '@lisse/svelte';
   let radius = 20;
 </script>
 

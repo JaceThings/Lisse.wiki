@@ -4,16 +4,16 @@ This guide covers installation and basic usage of smooth-corners across all supp
 
 ## Installation
 
-Install the package for your framework of choice. Each framework package includes `@smooth-corners/core` as a dependency -- you do not need to install core separately.
+Install the package for your framework of choice. Each framework package includes `@lisse/core` as a dependency -- you do not need to install core separately.
 
 ### React
 
 ```sh
-npm install @smooth-corners/react
+npm install @lisse/react
 # or
-pnpm add @smooth-corners/react
+pnpm add @lisse/react
 # or
-yarn add @smooth-corners/react
+yarn add @lisse/react
 ```
 
 Requires React 18 or later.
@@ -21,11 +21,11 @@ Requires React 18 or later.
 ### Vue
 
 ```sh
-npm install @smooth-corners/vue
+npm install @lisse/vue
 # or
-pnpm add @smooth-corners/vue
+pnpm add @lisse/vue
 # or
-yarn add @smooth-corners/vue
+yarn add @lisse/vue
 ```
 
 Requires Vue 3.3 or later.
@@ -33,11 +33,11 @@ Requires Vue 3.3 or later.
 ### Svelte
 
 ```sh
-npm install @smooth-corners/svelte
+npm install @lisse/svelte
 # or
-pnpm add @smooth-corners/svelte
+pnpm add @lisse/svelte
 # or
-yarn add @smooth-corners/svelte
+yarn add @lisse/svelte
 ```
 
 Requires Svelte 3 or later.
@@ -47,11 +47,11 @@ Requires Svelte 3 or later.
 If you are not using a framework, or need direct access to path generation and SVG utilities:
 
 ```sh
-npm install @smooth-corners/core
+npm install @lisse/core
 # or
-pnpm add @smooth-corners/core
+pnpm add @lisse/core
 # or
-yarn add @smooth-corners/core
+yarn add @lisse/core
 ```
 
 ---
@@ -67,7 +67,7 @@ The component renders a wrapper `<div>` with `position: relative` and applies th
 **Basic usage:**
 
 ```tsx
-import { SmoothCorners } from "@smooth-corners/react";
+import { SmoothCorners } from "@lisse/react";
 
 function Card() {
   return (
@@ -81,7 +81,7 @@ function Card() {
 **With effects and a custom element:**
 
 ```tsx
-import { SmoothCorners } from "@smooth-corners/react";
+import { SmoothCorners } from "@lisse/react";
 
 function ProfileCard() {
   return (
@@ -110,7 +110,7 @@ The hook applies smooth corners to an existing element ref. Use this when you ne
 
 ```tsx
 import { useRef } from "react";
-import { useSmoothCorners } from "@smooth-corners/react";
+import { useSmoothCorners } from "@lisse/react";
 
 function Card() {
   const ref = useRef<HTMLDivElement>(null);
@@ -130,7 +130,7 @@ When using the hook with effects, you need a wrapper element with `position: rel
 
 ```tsx
 import { useRef } from "react";
-import { useSmoothCorners } from "@smooth-corners/react";
+import { useSmoothCorners } from "@lisse/react";
 
 function Card() {
   const ref = useRef<HTMLDivElement>(null);
@@ -166,7 +166,7 @@ The Vue package exports the `<SmoothCorners>` component and the `useSmoothCorner
 
 ```vue
 <script setup>
-import { SmoothCorners } from "@smooth-corners/vue";
+import { SmoothCorners } from "@lisse/vue";
 </script>
 
 <template>
@@ -180,7 +180,7 @@ import { SmoothCorners } from "@smooth-corners/vue";
 
 ```vue
 <script setup>
-import { SmoothCorners } from "@smooth-corners/vue";
+import { SmoothCorners } from "@lisse/vue";
 </script>
 
 <template>
@@ -205,7 +205,7 @@ import { SmoothCorners } from "@smooth-corners/vue";
 ```vue
 <script setup>
 import { ref } from "vue";
-import { useSmoothCorners } from "@smooth-corners/vue";
+import { useSmoothCorners } from "@lisse/vue";
 
 const el = ref(null);
 useSmoothCorners(el, { radius: 20, smoothing: 0.6 });
@@ -225,7 +225,7 @@ The composable accepts reactive refs for both the options and effects, so change
 ```vue
 <script setup>
 import { ref, reactive } from "vue";
-import { useSmoothCorners } from "@smooth-corners/vue";
+import { useSmoothCorners } from "@lisse/vue";
 
 const el = ref(null);
 const wrapper = ref(null);
@@ -258,7 +258,7 @@ The Svelte package exports the `smoothCorners` action. Svelte does not use a com
 
 ```svelte
 <script>
-  import { smoothCorners } from "@smooth-corners/svelte";
+  import { smoothCorners } from "@lisse/svelte";
 </script>
 
 <div use:smoothCorners={{ radius: 20, smoothing: 0.6 }} style="background: #fff; padding: 24px">
@@ -272,7 +272,7 @@ When passing effects, the action uses the element's parent as the anchor for SVG
 
 ```svelte
 <script>
-  import { smoothCorners } from "@smooth-corners/svelte";
+  import { smoothCorners } from "@lisse/svelte";
 </script>
 
 <div style="position: relative">
@@ -305,7 +305,7 @@ The core package gives you direct access to path generation and SVG utilities. U
 Apply a smooth-cornered clip-path to any DOM element:
 
 ```ts
-import { generateClipPath } from "@smooth-corners/core";
+import { generateClipPath } from "@lisse/core";
 
 const element = document.querySelector(".card") as HTMLElement;
 const { width, height } = element.getBoundingClientRect();
@@ -321,7 +321,7 @@ element.style.clipPath = generateClipPath(width, height, {
 Generate an SVG path `d` string for use in `<path>` elements:
 
 ```ts
-import { generatePath } from "@smooth-corners/core";
+import { generatePath } from "@lisse/core";
 
 const d = generatePath(200, 150, { radius: 30, smoothing: 0.8 });
 
@@ -341,7 +341,7 @@ document.body.appendChild(svg);
 The core package includes a shared `ResizeObserver` utility. Use `observeResize` to keep the clip-path up to date when the element's size changes:
 
 ```ts
-import { generateClipPath, observeResize } from "@smooth-corners/core";
+import { generateClipPath, observeResize } from "@lisse/core";
 
 const element = document.querySelector(".card") as HTMLElement;
 const options = { radius: 24, smoothing: 0.6 };
@@ -360,7 +360,7 @@ unobserve();
 The core package provides a `/path` subpath export that excludes all DOM-dependent code. Use it in Node.js scripts, server-side rendering, or edge runtimes:
 
 ```ts
-import { generatePath, generateClipPath } from "@smooth-corners/core/path";
+import { generatePath, generateClipPath } from "@lisse/core/path";
 
 // Safe to call in any environment -- no DOM required
 const d = generatePath(300, 200, { radius: 40, smoothing: 0.6 });
@@ -387,16 +387,16 @@ import type {
   LinearGradientConfig,
   RadialGradientConfig,
   GradientStop,
-} from "@smooth-corners/core";
+} from "@lisse/core";
 ```
 
 The framework packages re-export all core types for convenience:
 
 ```ts
 // These all work -- pick whichever package you already depend on
-import type { BorderConfig } from "@smooth-corners/react";
-import type { ShadowConfig } from "@smooth-corners/vue";
-import type { EffectsConfig } from "@smooth-corners/svelte";
+import type { BorderConfig } from "@lisse/react";
+import type { ShadowConfig } from "@lisse/vue";
+import type { EffectsConfig } from "@lisse/svelte";
 ```
 
 ---

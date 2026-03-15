@@ -1,11 +1,11 @@
 # SSR Support
 
-## The `@smooth-corners/core/path` Subpath Export
+## The `@lisse/core/path` Subpath Export
 
 The core package provides a `./path` subpath export that is completely DOM-free. It works in Node.js, Edge runtimes, Deno, Bun, and any other JavaScript environment without a `document` or `window` object.
 
 ```ts
-import { generatePath, generateClipPath } from "@smooth-corners/core/path";
+import { generatePath, generateClipPath } from "@lisse/core/path";
 ```
 
 ### What's included
@@ -31,7 +31,7 @@ The `path` export contains all pure-math functions and types:
 
 ### What's excluded
 
-These exports live in the main `@smooth-corners/core` entry point and require DOM APIs:
+These exports live in the main `@lisse/core` entry point and require DOM APIs:
 
 | Export | Why DOM-only |
 |---|---|
@@ -52,7 +52,7 @@ For server-side path generation (e.g., generating inline styles in a Server Comp
 
 ```tsx
 // app/page.tsx (Server Component -- no "use client" needed)
-import { generateClipPath } from "@smooth-corners/core/path";
+import { generateClipPath } from "@lisse/core/path";
 
 export default function Page() {
   // Generate the clip-path on the server
@@ -88,7 +88,7 @@ For server-side path generation in a Nuxt server route or `useAsyncData`:
 
 ```ts
 // server/api/card-path.ts
-import { generatePath } from "@smooth-corners/core/path";
+import { generatePath } from "@lisse/core/path";
 
 export default defineEventHandler(() => {
   return { d: generatePath(300, 200, { radius: 24, smoothing: 0.6 }) };
@@ -103,7 +103,7 @@ For server-side path generation in a SvelteKit load function:
 
 ```ts
 // src/routes/+page.server.ts
-import { generateClipPath } from "@smooth-corners/core/path";
+import { generateClipPath } from "@lisse/core/path";
 
 export function load() {
   return {
@@ -127,7 +127,7 @@ Then apply it in the template:
 ## Code Example: Server-Side Path Generation
 
 ```ts
-import { generatePath, generateClipPath } from "@smooth-corners/core/path";
+import { generatePath, generateClipPath } from "@lisse/core/path";
 
 // Generate a raw SVG path string
 const d = generatePath(200, 100, {

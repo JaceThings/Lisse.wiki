@@ -194,7 +194,7 @@ Combine full `CornerConfig` objects with number shorthands for fine-grained cont
 If you need the raw SVG path string (for canvas rendering, server-side generation, etc.):
 
 ```ts
-import { generatePath, generateClipPath } from '@smooth-corners/core';
+import { generatePath, generateClipPath } from '@lisse/core';
 
 // SVG path d attribute
 const d = generatePath(200, 100, { radius: 20, smoothing: 0.6 });
