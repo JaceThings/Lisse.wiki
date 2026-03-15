@@ -1,1 +1,26 @@
-Welcome to the smooth-corners wiki!
+# smooth-corners Wiki
+
+Figma-quality squircle (smooth corner) rendering for the web. This wiki provides in-depth documentation for the `@smooth-corners` package family.
+
+## Getting Started
+
+- [[Getting Started]] -- Installation, quick start for React, Vue, and Svelte
+- [[Which API Should I Use]] -- Component vs hook/composable/action — when to use which
+
+## Features
+
+- [[Smooth Corners]] -- How the smoothing algorithm works, radius, per-corner config
+- [[Border Effects]] -- Inner, outer, and middle borders with 6 CSS styles
+- [[Gradient Borders]] -- Linear and radial gradient borders
+- [[Shadow Effects]] -- Drop shadows and inner shadows
+- [[Multiple Shadows]] -- Layered shadow arrays
+- [[Auto Effects]] -- Automatic CSS border and box-shadow extraction
+
+## Reference
+
+- [[API Reference]] -- All exported functions and types
+- [[Type Reference]] -- Complete TypeScript type definitions
+- [[How It Works]] -- SVG techniques, rendering pipeline, architecture
+- [[Limitations]] -- What's not supported and why
+- [[SSR Support]] -- Server-side rendering with core/path
+- [[FAQ]] -- Common questions and answers
