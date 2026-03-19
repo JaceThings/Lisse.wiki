@@ -57,7 +57,7 @@ This compensation is skipped for `border-box` elements because their total size 
 
 ### 4. Restore on Cleanup
 
-When the smooth-corners instance unmounts (React effect cleanup, Vue `onBeforeUnmount`, Svelte action `destroy`), `restoreStyles(el, savedStyles)` writes back the original inline values for `border`, `boxShadow`, and all four `padding*` properties. If the saved value was an empty string, this removes the inline override and lets stylesheet rules reassert.
+When the Lisse instance unmounts (React effect cleanup, Vue `onBeforeUnmount`, Svelte action `destroy`), `restoreStyles(el, savedStyles)` writes back the original inline values for `border`, `boxShadow`, and all four `padding*` properties. If the saved value was an empty string, this removes the inline override and lets stylesheet rules reassert.
 
 ## Explicit Effects Override Auto-Extracted
 

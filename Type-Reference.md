@@ -8,7 +8,7 @@ All types are defined in [`packages/core/src/types.ts`](../packages/core/src/typ
 
 ## SmoothCornerOptions
 
-Union type representing the top-level options for generating a smooth-corners path. Pass either uniform settings (all corners identical) or per-corner settings.
+Union type representing the top-level options for generating a Lisse path. Pass either uniform settings (all corners identical) or per-corner settings.
 
 ```ts
 export type SmoothCornerOptions = UniformCornerOptions | PerCornerConfig;

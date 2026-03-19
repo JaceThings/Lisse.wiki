@@ -1,4 +1,4 @@
-# smooth-corners Wiki
+# Lisse Wiki
 
 Figma-quality squircle (smooth corner) rendering for the web. This wiki provides in-depth documentation for the `@lisse` package family.
 

@@ -24,7 +24,7 @@ This page documents every known limitation, what happens, and why.
 
 ### One-time extraction
 
-**What:** CSS `border` and `box-shadow` are read once when the smooth-corners instance mounts. If stylesheets change later (e.g., media queries, class toggling), the SVG effects will not update to match.
+**What:** CSS `border` and `box-shadow` are read once when the Lisse instance mounts. If stylesheets change later (e.g., media queries, class toggling), the SVG effects will not update to match.
 
 **Why:** Continuous `getComputedStyle` polling on every frame or DOM mutation is expensive. The library prioritizes performance over dynamic re-extraction. To update effects dynamically, use explicit effect props driven by framework reactivity.
 

@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide covers installation and basic usage of smooth-corners across all supported frameworks: React, Vue, Svelte, and vanilla JavaScript.
+This guide covers installation and basic usage of Lisse across all supported frameworks: React, Vue, Svelte, and vanilla JavaScript.
 
 ## Installation
 
