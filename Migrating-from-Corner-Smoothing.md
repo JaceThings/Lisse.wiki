@@ -31,7 +31,7 @@ Most props have a direct Lisse equivalent. The main shape change is that Lisse g
 | `corner-smoothing` (`Squircle`) | Lisse (`@lisse/react` `SmoothCorners`) | Notes |
 |---|---|---|
 | `cornerRadius={20}` | `corners={{ radius: 20 }}` | |
-| `cornerSmoothing={0.6}` | `corners={{ smoothing: 0.6 }}` | Same 0--1 range, same Figma algorithm. |
+| `cornerSmoothing={0.6}` | `corners={{ smoothing: 0.6 }}` | Same 0--1 range, same Figma algorithm. **Default differs:** `corner-smoothing` defaults to `1` (maximal), Lisse defaults to `0.6`. Pass `smoothing: 1` to match. |
 | `preserveSmoothing={true}` | `corners={{ preserveSmoothing: true }}` | Default is `true` in both. |
 | `topLeftCornerRadius={40}` | `corners={{ topLeft: 40 }}` or `corners={{ topLeft: { radius: 40, smoothing: 0.8 } }}` | Lisse per-corner values accept a number or a full `CornerConfig`. |
 | `topRightCornerRadius` | `corners={{ topRight: ... }}` | |
@@ -140,6 +140,7 @@ For reactive resizing, pair `generateClipPath` with `observeResize` from `@lisse
 
 ## What changes behaviourally
 
+- **Default smoothing value is lower.** `corner-smoothing` defaults `cornerSmoothing` to `1` (full Figma smoothing); Lisse defaults to `0.6`. Shapes will look slightly less smooth out of the box. Pass `corners={{ smoothing: 1 }}` to match.
 - **Extra SVG sibling inside the element.** Lisse injects an `<svg>` overlay to paint borders and shadows. `corner-smoothing` uses a `::before` pseudo-element. If you use `> *` selectors or CSS counters, verify they still match.
 - **Auto-effects are on by default.** A plain CSS `border` or `box-shadow` on the Lisse element is extracted on mount, stripped from inline styles, and replayed as SVG. Pass `autoEffects={false}` if you want the previous, untouched behaviour. `corner-smoothing` does not do this.
 - **Shadows follow the squircle path.** In `corner-smoothing` you have to paint shadows yourself (typically via another wrapper). Lisse generates an expanded squircle path and blurs it with `feGaussianBlur`, so the shadow hugs the smooth corners rather than the bounding box.
