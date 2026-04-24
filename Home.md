@@ -16,15 +16,26 @@ Figma-quality squircle (smooth corner) rendering for the web. This wiki provides
 - [[Multiple Shadows]] -- Layered shadow arrays
 - [[Auto Effects]] -- Automatic CSS border and box-shadow extraction
 
+## Recipes & Integrations
+
+- [[Recipes]] -- Common UI patterns (cards, buttons, inputs, panels) in React, Vue, and Svelte
+- [[Tailwind Integration]] -- Using Lisse alongside Tailwind utilities, `rounded-*` and `shadow-*` behaviour
+
 ## Reference
 
 - [[API Reference]] -- All exported functions and types
 - [[Type Reference]] -- Complete TypeScript type definitions
 - [[Styling Hooks]] -- data-slot and data-state attributes for CSS-driven mount-flicker masking
 - [[How It Works]] -- SVG techniques, rendering pipeline, architecture
+- [[Performance]] -- Benchmarks and runtime cost of path generation and effects
 - [[Limitations]] -- What's not supported and why
 - [[SSR Support]] -- Server-side rendering with core/path
 - [[FAQ]] -- Common questions and answers
+
+## Migrations
+
+- [[Migrating from Corner Smoothing]] -- Moving from `corner-smoothing` (Sana Labs)
+- [[Migrating from Figma Squircle]] -- Moving from `figma-squircle` (path-only generator)
 
 ## Background
 
