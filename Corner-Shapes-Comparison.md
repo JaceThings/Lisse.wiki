@@ -89,7 +89,7 @@ The community-confirmed picture, primarily from Manfred Schwind (who introspecte
 
 - Each corner is **three segments**: cubic Bézier, circular arc, cubic Bézier. Not a superellipse.
 - The shoulders extend further along the edge than a circular arc of the same nominal radius. In `.continuous` mode the *visual* corner is therefore softer and looks slightly larger than the same numeric `cornerRadius` does in `.circular` mode.
-- The path is **asymmetric** between the two sides of a corner, including a vestigial straight segment on one side that Furse calls *"a minuscule straight segment which clearly doesn't belong"* — almost certainly a bug in Apple's curve generator that has been preserved across releases.
+- The path is **asymmetric** between the two sides of a corner, including a vestigial straight segment on one side that Furse calls *"a minuscule straight segment which clearly doesn't belong"* -- almost certainly a bug in Apple's curve generator that has been preserved across releases.
 - iOS 26 (Liquid Glass, 2025) **retuned** the icon mask: the radius is larger (≈25% of side, up from ≈22.37%) and the constants shift. No reverse-engineering yet shows the construction *family* changed; the most defensible reading is "same continuous-curvature family, retuned constants", supported by the new SwiftUI `ConcentricRectangle` API still presuming a continuous-curvature mask. Treat anything stronger as folklore until someone publishes pixel diffs.
 
 There is no public Apple-authored source describing the maths. If a wiki, blog post, or design system doc tells you Apple uses a superellipse with `n = 5.2`, what they mean is *"if you fit a superellipse to the icon by eye, n ≈ 5 is the closest single-parameter fit"*. The icon is not in the superellipse family.
@@ -114,7 +114,7 @@ Why Figma did *not* clone Apple's exact mask, in Furse's words:
 - It *"abruptly changes from the squircle we're focusing on to a totally different sort of shape"* when the rectangle's aspect ratio flattens. Apple's curve does not degrade gracefully.
 - It is fixed: there is no smoothing parameter, so there is nothing to interpolate against an ordinary circular arc.
 
-Figma wanted a continuous family from circular (`ξ = 0`) to maximally smooth (`ξ = 1`), so they reimplemented the *family* without the quirks. Furse marks `ξ ≈ 0.6` as the iOS preset and notes it *"just about nails the iOS shape"* — *"almost close enough to put in front of our users"*. The two curves are visually indistinguishable at icon scale; superimposed at 1024 px they show sub-pixel differences near the apex, attributable to Apple's asymmetry.
+Figma wanted a continuous family from circular (`ξ = 0`) to maximally smooth (`ξ = 1`), so they reimplemented the *family* without the quirks. Furse marks `ξ ≈ 0.6` as the iOS preset and notes it *"just about nails the iOS shape"* -- *"almost close enough to put in front of our users"*. The two curves are visually indistinguishable at icon scale; superimposed at 1024 px they show sub-pixel differences near the apex, attributable to Apple's asymmetry.
 
 ---
 
@@ -122,19 +122,19 @@ Figma wanted a continuous family from circular (`ξ = 0`) to maximally smooth (`
 
 Sketch shipped *Smooth Corners* in [version 47, March 2018](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/) as a **binary toggle**, no parameter. The original blog post talks about *"curvature continuity"* and the iOS look but never names the construction, never says "superellipse", and never claims pixel-equivalence with iOS. The 2022 follow-up [Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/) is a UX retrospective and likewise discloses no maths.
 
-The widespread claim that "Sketch uses a superellipse" is community folklore, not vendor-confirmed. The historical lack of a smoothing slider was consistent with a fixed-exponent superellipse (which has no parameter), and MartinRGB's companion repo `sketch-smooth-corner-web` treats Sketch's curve as a Lamé-style superellipse — but neither is a primary source.
+The widespread claim that "Sketch uses a superellipse" is community folklore, not vendor-confirmed. The historical lack of a smoothing slider was consistent with a fixed-exponent superellipse (which has no parameter), and MartinRGB's companion repo `sketch-smooth-corner-web` treats Sketch's curve as a Lamé-style superellipse -- but neither is a primary source.
 
 ### Sketch 2026.1 ("Dublin", April 2026)
 
 Sketch shipped a major corners update in [version 2026.1](https://www.sketch.com/changelog/mac/) on 7 April 2026 (patch 2026.1.1, 15 April). Three changes are relevant here:
 
 - A **0–100 smoothness slider** in the Inspector. The [Corners doc](https://www.sketch.com/docs/symbols-and-styles/styling/corners/) phrases it as *"lower values keep corners closer to a standard rounded arc, while higher values spread the curve further for a softer, more continuous shape."* This makes the feature parametric, like Figma's `ξ`, instead of a binary toggle. Sketch does not publish the numeric mapping, so it is not safe to assume `slider 60 ≈ Figma 0.6`.
-- A new **"Max" corner mode** that pins the radius to half the short side as the layer resizes — *"a capsule stays a capsule at any size."*
+- A new **"Max" corner mode** that pins the radius to half the short side as the layer resizes -- *"a capsule stays a capsule at any size."*
 - Smooth corners now *"work on any angle and adapt automatically when a shape lacks room for a full smooth curve,"* explicitly called out for **squircles, capsules, and corners greater than 90°**. See the next section.
 
 The Dublin announcement does not name the underlying construction (no mention of superellipse exponent, no mention of Bézier shoulder length), does not say whether the original 2018 curve was preserved or replaced, and does not compare against Figma. The "uses a superellipse" claim remains folklore even after the slider shipped.
 
-No vendor-published Sketch-vs-Figma-vs-Apple comparison exists. Third-party measurements (e.g. [Liam Rosenfeld's *Quest for the Apple Icon Shape*](https://liamrosenfeld.com/posts/apple_icon_quest/)) conclude Apple's mask is in neither family — neither a pure superellipse nor a pure Bézier squircle but a hand-tuned PDF path. Categorical claims that one tool is "closer to iOS" are not supported by published measurement.
+No vendor-published Sketch-vs-Figma-vs-Apple comparison exists. Third-party measurements (e.g. [Liam Rosenfeld's *Quest for the Apple Icon Shape*](https://liamrosenfeld.com/posts/apple_icon_quest/)) conclude Apple's mask is in neither family -- neither a pure superellipse nor a pure Bézier squircle but a hand-tuned PDF path. Categorical claims that one tool is "closer to iOS" are not supported by published measurement.
 
 ---
 
@@ -187,7 +187,7 @@ where `K` is the `superellipse(K)` argument. The conventional exponent `n = 2^K`
 | Keyword    | `superellipse()` | Exponent `n = 2^K` | Meaning                                        |
 |------------|------------------|--------------------|------------------------------------------------|
 | `square`   | `superellipse(infinity)` | ∞          | Sharp corner even when `border-radius` is set  |
-| `squircle` | `superellipse(2)`  | **n = 4**        | "The squircle" — superellipse with n = 4       |
+| `squircle` | `superellipse(2)`  | **n = 4**        | "The squircle" -- superellipse with n = 4       |
 | `round`    | `superellipse(1)`  | n = 2            | Plain circular arc                             |
 | `bevel`    | `superellipse(0)`  | n = 1            | Straight 45-degree cut                         |
 | `scoop`    | `superellipse(-1)` | concave, n = 0.5 | Concave curve                                  |
@@ -212,7 +212,7 @@ This is where the page used to mislead readers, and the maths above explains why
 
 But the more important point is that **Apple's actual shape is not in the superellipse family at all** (per the iOS section above). It is a piecewise Bézier + arc construction. So `corner-shape: squircle` is not an approximation of Apple in the same sense Figma is; it is a *different curve family that happens to share the marketing word.* When designers compare a Chromium `corner-shape: squircle` build against a Figma mock or an iOS device, they are comparing three curves from two families. The Figma curve and the iOS curve are in the same family (Bézier shoulders + arc) and look near-identical at `ξ ≈ 0.6`. The CSS curve is a superellipse with a smaller exponent than the iOS folklore value and a different construction than the iOS reality, and it looks demonstrably different at any radius large enough to read.
 
-`superellipse(K)` is still the right primitive for many uses — it gives concave shapes (`scoop`, `notch`), perceptually-uniform interpolation, and a continuous family from concave through bevel through squircle through square. It is the wrong tool when the brief is "match Figma" or "match iOS".
+`superellipse(K)` is still the right primitive for many uses -- it gives concave shapes (`scoop`, `notch`), perceptually-uniform interpolation, and a continuous family from concave through bevel through squircle through square. It is the wrong tool when the brief is "match Figma" or "match iOS".
 
 ### What composes with the shape
 
@@ -221,7 +221,7 @@ But the more important point is that **Apple's actual shape is not in the supere
 - `background` colour and image
 - Painted `border` (all styles, including `double`, `dashed`, `groove`)
 - `outline`
-- `box-shadow` — casts a shadow in the actual shape, no replacement needed
+- `box-shadow` -- casts a shadow in the actual shape, no replacement needed
 - `overflow: hidden` and `overflow: clip`
 - `backdrop-filter`
 
@@ -265,12 +265,12 @@ The `smoothing` parameter is Figma's `ξ` exactly, from `0` to `1`. See [[Smooth
 
 ### Where Lisse sits in the picture
 
-Lisse implements Figma's algorithm verbatim — same `p = (1 + ξ) · R` shoulder length, same `90 · (1 − ξ)` residual arc, same trig for the Bézier control points (see `packages/core/src/corner-params.ts` and `packages/core/src/draw.ts`).
+Lisse implements Figma's algorithm verbatim -- same `p = (1 + ξ) · R` shoulder length, same `90 · (1 − ξ)` residual arc, same trig for the Bézier control points (see `packages/core/src/corner-params.ts` and `packages/core/src/draw.ts`).
 
 That is the *same construction family* as Apple's `cornerCurve = .continuous` (cubic Bézier shoulders bracketing a circular arc, `G2`-continuous at the joins). It is in a *different family* from CSS `corner-shape: superellipse()`. So:
 
 - For "match what designers drew in Figma": Lisse is bit-identical. CSS `corner-shape: squircle` is a different curve (true superellipse with n = 4) and will look subtly off in side-by-side review.
-- For "match what users see on iOS": Lisse at `smoothing ≈ 0.6` lands where Figma lands — visually indistinguishable from `cornerCurve = .continuous` at icon scale, with sub-pixel deviations at very large sizes attributable to Apple's asymmetry. CSS `corner-shape: squircle` is a different curve family and will not look the same. To approximate the *folklore* iOS exponent in CSS, the closest superellipse is `corner-shape: superellipse(2.32)`, which is still a different family from Apple's actual mask but at least the right ballpark exponent.
+- For "match what users see on iOS": Lisse at `smoothing ≈ 0.6` lands where Figma lands -- visually indistinguishable from `cornerCurve = .continuous` at icon scale, with sub-pixel deviations at very large sizes attributable to Apple's asymmetry. CSS `corner-shape: squircle` is a different curve family and will not look the same. To approximate the *folklore* iOS exponent in CSS, the closest superellipse is `corner-shape: superellipse(2.32)`, which is still a different family from Apple's actual mask but at least the right ballpark exponent.
 - For concave, bevelled, or notched corners: `corner-shape` is the right tool. Lisse does not do these.
 
 ### Advantages over `corner-shape`
@@ -287,7 +287,7 @@ Applies to `@lisse/*` unless noted; most apply to every library in this family.
 
 - **`clip-path` clips `box-shadow`.** A raw `clip-path: path(...)` element casts no shadow. Lisse renders shadows as a sibling SVG with `feGaussianBlur` on the same path, positioned behind the element in its own stacking context. See [[How It Works]] and [[Shadow Effects]].
 - **Painted CSS `border` is clipped to nothing.** The library replaces the border with an SVG stroke on the path. Per-side border widths and colours cannot be expressed on a single continuous path. `border-image` is not parseable from `getComputedStyle`. See [[Limitations]].
-- **`ResizeObserver` is required.** The path is size-dependent. Lisse uses a shared observer with `requestAnimationFrame` batching — one callback per frame regardless of how many elements resized.
+- **`ResizeObserver` is required.** The path is size-dependent. Lisse uses a shared observer with `requestAnimationFrame` batching -- one callback per frame regardless of how many elements resized.
 - **SSR needs a known width and height.** Lisse exposes `@lisse/core/path` for DOM-free generation when dimensions are known ahead of time. Otherwise the path is generated on mount. See [[SSR Support]].
 - **CSS transitions on `border-radius` do not animate.** The path is regenerated per frame rather than interpolated by CSS. Drive the radius through framework state, or use `border-radius` alone for animated radii.
 - **`outline` and `:focus-visible` rings still follow the rectangle.** Stroke a focus ring on the SVG path, or accept the rectangular outline for focus only.
@@ -300,7 +300,7 @@ Applies to `@lisse/*` unless noted; most apply to every library in this family.
 
 - Safari and Firefox users must see the same corner as Chromium users today.
 - The design system requires Figma parity (which is also the closest available match to Apple's `.continuous`) rather than a different-family keyword approximation.
-- The page needs features beyond the shape itself — gradient borders that trace the curve, multi-layer shadows that spread correctly, borders with `groove` or `ridge` styles. See [[Border Effects]], [[Gradient Borders]], [[Multiple Shadows]].
+- The page needs features beyond the shape itself -- gradient borders that trace the curve, multi-layer shadows that spread correctly, borders with `groove` or `ridge` styles. See [[Border Effects]], [[Gradient Borders]], [[Multiple Shadows]].
 
 ---
 
@@ -324,11 +324,11 @@ The default is the more useful behaviour for design-system work; the `false` mod
 
 ## Comparison
 
-The **Winner** column marks the option that actually wins the row, not the option this wiki would prefer. "Native CSS" means both `border-radius` and `corner-shape` tie. `—` means the row is descriptive with no winner.
+The **Winner** column marks the option that actually wins the row, not the option this wiki would prefer. "Native CSS" means both `border-radius` and `corner-shape` tie. `--` means the row is descriptive with no winner.
 
 | Concern                                      | `border-radius` | `corner-shape`           | JS/SVG (Lisse, etc.) | Winner |
 |----------------------------------------------|-----------------|--------------------------|----------------------|--------|
-| Curve family                                 | Circular arc    | Superellipse (Lamé)      | Bézier shoulders + arc (Figma/Apple family) | — |
+| Curve family                                 | Circular arc    | Superellipse (Lamé)      | Bézier shoulders + arc (Figma/Apple family) | -- |
 | Browser support, April 2026                  | Everywhere      | Chromium 139+            | Everywhere with JS   | `border‑radius` |
 | JS required                                  | No              | No                       | Yes                  | Native CSS |
 | Same family as Apple `.continuous`           | No              | No                       | Yes                  | Lisse |
@@ -344,7 +344,7 @@ The **Winner** column marks the option that actually wins the row, not the optio
 | Bundle cost                                  | 0               | 0                        | 2-6 kB               | Native CSS |
 | Extra DOM nodes per element                  | 0               | 0                        | 1-2 SVGs, plus wrapper if used | Native CSS |
 
-Read the table as a decision matrix, not a scoreboard. Lisse wins on **curve fidelity** (Apple's family, Figma pixel-match, smoothing knob, capsule smoothing). `corner-shape` wins on **feature range and native composition** (concave shapes, shadow/border/overflow all following the shape, zero bundle cost) wherever Chromium is the target. `border-radius` wins on **reach, simplicity, and animation** and is the right answer whenever a circular arc is acceptable. Which row matters depends on the brief.
+Read the table as a decision matrix, not a scoreboard. Lisse wins on **curve fidelity** (Apple's family, Figma pixel-match, smoothing knob, capsule smoothing). `corner-shape` wins on **feature range and native composition** (concave shapes, shadow/border/overflow all following the shape, zero bundle cost) wherever Chromium is the target. `border-radius` wins on **reach and animation** and is the right answer whenever a circular arc is acceptable. Which row matters depends on the brief.
 
 ---
 
@@ -375,27 +375,27 @@ Projects with long lifespans should plan to keep JS squircles for designs that r
 
 ### Apple's actual construction (reverse-engineered)
 
-- [Mike Swanson — Unleashing genetic algorithms on the iOS 7 icon](https://blog.mikeswanson.com/unleashing-genetic-algorithms-on-the-ios-7-icon/) (2013)
-- [Cocoanetics — The iOS 7 Icon "Squircle"](https://www.cocoanetics.com/2013/06/ios-7-icon-squircle/) (2013, summarising Marc Edwards' visual fit)
-- [Apple — `CALayer.cornerCurve` documentation](https://developer.apple.com/documentation/quartzcore/calayer/cornercurve)
-- [Open Radar 44420870 — `_continuousCorners` private flag](https://openradar.appspot.com/44420870)
-- [Liam Rosenfeld — My Quest for the Apple Icon Shape](https://liamrosenfeld.com/posts/apple_icon_quest/)
+- [Mike Swanson -- Unleashing genetic algorithms on the iOS 7 icon](https://blog.mikeswanson.com/unleashing-genetic-algorithms-on-the-ios-7-icon/) (2013)
+- [Cocoanetics -- The iOS 7 Icon "Squircle"](https://www.cocoanetics.com/2013/06/ios-7-icon-squircle/) (2013, summarising Marc Edwards' visual fit)
+- [Apple -- `CALayer.cornerCurve` documentation](https://developer.apple.com/documentation/quartzcore/calayer/cornercurve)
+- [Open Radar 44420870 -- `_continuousCorners` private flag](https://openradar.appspot.com/44420870)
+- [Liam Rosenfeld -- My Quest for the Apple Icon Shape](https://liamrosenfeld.com/posts/apple_icon_quest/)
 
 ### Figma and Sketch
 
-- [Daniel Furse — Desperately Seeking Squircles](https://www.figma.com/blog/desperately-seeking-squircles/) (Figma, 2018)
-- [Sketch — Introducing Libraries and Smooth Corners in Sketch 47](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/) (2018, original binary toggle)
-- [Sketch — Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/) (2022)
+- [Daniel Furse -- Desperately Seeking Squircles](https://www.figma.com/blog/desperately-seeking-squircles/) (Figma, 2018)
+- [Sketch -- Introducing Libraries and Smooth Corners in Sketch 47](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/) (2018, original binary toggle)
+- [Sketch -- Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/) (2022)
 - [Sketch Mac changelog](https://www.sketch.com/changelog/mac/) (Dublin 2026.1, slider + capsule support)
-- [Sketch — Corners docs](https://www.sketch.com/docs/symbols-and-styles/styling/corners/)
-- [Figma forum — Applying corner smoothing to a pill shape](https://forum.figma.com/ask-the-community-7/applying-corner-smoothing-to-a-pill-shape-38029)
-- [Figma forum — Corner smoothing on pills](https://forum.figma.com/ask-the-community-7/corner-smoothing-on-pills-13144)
+- [Sketch -- Corners docs](https://www.sketch.com/docs/symbols-and-styles/styling/corners/)
+- [Figma forum -- Applying corner smoothing to a pill shape](https://forum.figma.com/ask-the-community-7/applying-corner-smoothing-to-a-pill-shape-38029)
+- [Figma forum -- Corner smoothing on pills](https://forum.figma.com/ask-the-community-7/corner-smoothing-on-pills-13144)
 
 ### Background and approximations
 
-- [Arun Venkatesan — The secret formula for Apple's rounded corners](https://arun.is/blog/apple-rounded-corners/) (design commentary, not a measurement source)
-- [John D. Cook — Squircle curvature](https://www.johndcook.com/blog/2018/02/13/squircle-curvature/)
-- [Superellipse — Wikipedia](https://en.wikipedia.org/wiki/Superellipse)
+- [Arun Venkatesan -- The secret formula for Apple's rounded corners](https://arun.is/blog/apple-rounded-corners/) (design commentary, not a measurement source)
+- [John D. Cook -- Squircle curvature](https://www.johndcook.com/blog/2018/02/13/squircle-curvature/)
+- [Superellipse -- Wikipedia](https://en.wikipedia.org/wiki/Superellipse)
 - [MartinRGB/Figma_Squircles_Approximation](https://github.com/MartinRGB/Figma_Squircles_Approximation)
 - [phamfoo/figma-squircle](https://github.com/phamfoo/figma-squircle)
 
@@ -403,7 +403,7 @@ Projects with long lifespans should plan to keep JS squircles for designs that r
 
 ## See also
 
-- [[How It Works]] — rendering pipeline, clip-path, SVG overlays, `ResizeObserver` management
-- [[Limitations]] — full list of Lisse's known limitations and why each exists
-- [[Smooth Corners]] — the smoothing algorithm and per-corner configuration
-- [[SSR Support]] — server-side and DOM-free path generation
+- [[How It Works]] -- rendering pipeline, clip-path, SVG overlays, `ResizeObserver` management
+- [[Limitations]] -- full list of Lisse's known limitations and why each exists
+- [[Smooth Corners]] -- the smoothing algorithm and per-corner configuration
+- [[SSR Support]] -- server-side and DOM-free path generation
