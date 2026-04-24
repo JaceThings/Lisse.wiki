@@ -71,7 +71,7 @@ import { SmoothCorners } from "@lisse/react";
 
 function Card() {
   return (
-    <SmoothCorners radius={20} smoothing={0.6} style={{ background: "#fff", padding: 24 }}>
+    <SmoothCorners corners={{ radius: 20, smoothing: 0.6 }} style={{ background: "#fff", padding: 24 }}>
       <h2>Hello, squircle</h2>
     </SmoothCorners>
   );
@@ -87,8 +87,7 @@ function ProfileCard() {
   return (
     <SmoothCorners
       as="section"
-      radius={32}
-      smoothing={0.8}
+      corners={{ radius: 32, smoothing: 0.8 }}
       innerBorder={{ width: 1, color: "#ffffff", opacity: 0.2 }}
       shadow={{ offsetX: 0, offsetY: 8, blur: 24, spread: 0, color: "#000000", opacity: 0.15 }}
       style={{ background: "linear-gradient(135deg, #667eea, #764ba2)", padding: 32, color: "#fff" }}
@@ -100,7 +99,25 @@ function ProfileCard() {
 }
 ```
 
-The `as` prop controls the rendered element type (default: `"div"`). All standard HTML attributes are forwarded to the inner element.
+The `as` prop controls the rendered element type (default: `"div"`). All standard HTML attributes are forwarded to the inner element. The `as` prop is generically typed, so `<SmoothCorners as="a" href="/x" corners={{ radius: 12 }}>` typechecks.
+
+### `asChild`
+
+Set `asChild` to merge the component's props onto the single child element instead of rendering its own wrapper.
+
+```tsx
+import { SmoothCorners } from "@lisse/react";
+
+function Cta() {
+  return (
+    <SmoothCorners asChild corners={{ radius: 12 }} className="shadow">
+      <a href="/signup" className="cta">Sign up</a>
+    </SmoothCorners>
+  );
+}
+```
+
+`asChild` makes the component merge its own props onto the single child element instead of rendering its own wrapper. Class names merge (parent first, child second). Event handlers compose -- the child's handler runs first, then the parent's. When `asChild` is true, the `as` prop is ignored.
 
 ### Hook
 
@@ -170,7 +187,7 @@ import { SmoothCorners } from "@lisse/vue";
 </script>
 
 <template>
-  <SmoothCorners :radius="20" :smoothing="0.6" style="background: #fff; padding: 24px">
+  <SmoothCorners :corners="{ radius: 20, smoothing: 0.6 }" style="background: #fff; padding: 24px">
     <h2>Hello, squircle</h2>
   </SmoothCorners>
 </template>
@@ -186,8 +203,7 @@ import { SmoothCorners } from "@lisse/vue";
 <template>
   <SmoothCorners
     as="section"
-    :radius="32"
-    :smoothing="0.8"
+    :corners="{ radius: 32, smoothing: 0.8 }"
     :inner-border="{ width: 1, color: '#ffffff', opacity: 0.2 }"
     :shadow="{ offsetX: 0, offsetY: 8, blur: 24, spread: 0, color: '#000000', opacity: 0.15 }"
     style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 32px; color: #fff"
@@ -197,6 +213,20 @@ import { SmoothCorners } from "@lisse/vue";
   </SmoothCorners>
 </template>
 ```
+
+### `as-child`
+
+Set `as-child` to clone the single default-slot child and apply smooth corners to it instead of rendering a wrapper.
+
+```vue
+<template>
+  <SmoothCorners as-child :corners="{ radius: 12 }" class="shadow">
+    <a href="/signup" class="cta">Sign up</a>
+  </SmoothCorners>
+</template>
+```
+
+The `as-child` prop clones the single default-slot child and applies smooth corners to it. Class names and other attributes merge onto the child. When `as-child` is true, the `as` prop is ignored.
 
 ### Composable
 
@@ -261,7 +291,7 @@ The Svelte package exports the `smoothCorners` action. Svelte does not use a com
   import { smoothCorners } from "@lisse/svelte";
 </script>
 
-<div use:smoothCorners={{ radius: 20, smoothing: 0.6 }} style="background: #fff; padding: 24px">
+<div use:smoothCorners={{ corners: { radius: 20, smoothing: 0.6 } }} style="background: #fff; padding: 24px">
   Hello, squircle
 </div>
 ```
@@ -292,7 +322,7 @@ When passing effects, the action uses the element's parent as the anchor for SVG
 </div>
 ```
 
-Note the different shape of the action parameter when effects are included: pass an object with `corners` and `effects` keys instead of flat corner options.
+The action parameter always takes `corners` as a nested object. Add an `effects` key alongside it to configure borders and shadows.
 
 ---
 

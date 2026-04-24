@@ -16,7 +16,7 @@ The stroke is drawn at **2x the specified width** and clipped to the squircle sh
 
 ```tsx
 <SmoothCorners
-  radius={20}
+  corners={{ radius: 20 }}
   innerBorder={{ width: 2, color: '#000000', opacity: 1 }}
 >
   Content
@@ -31,7 +31,7 @@ The stroke is drawn at **2x the specified width** and masked so only the outer h
 
 ```tsx
 <SmoothCorners
-  radius={20}
+  corners={{ radius: 20 }}
   outerBorder={{ width: 3, color: '#ff0000', opacity: 0.8 }}
 >
   Content
@@ -46,7 +46,7 @@ The stroke is drawn at **1x the specified width** with no clip or mask. The stro
 
 ```tsx
 <SmoothCorners
-  radius={20}
+  corners={{ radius: 20 }}
   middleBorder={{ width: 2, color: '#0066ff', opacity: 1 }}
 >
   Content
@@ -59,7 +59,7 @@ You can use all three border positions simultaneously:
 
 ```tsx
 <SmoothCorners
-  radius={20}
+  corners={{ radius: 20 }}
   innerBorder={{ width: 1, color: '#ffffff', opacity: 0.3 }}
   middleBorder={{ width: 1, color: '#888888', opacity: 0.5 }}
   outerBorder={{ width: 2, color: '#000000', opacity: 0.2 }}
@@ -229,32 +229,32 @@ interface BorderConfig {
 
 ```tsx
 // Solid
-<SmoothCorners radius={16} innerBorder={{ width: 2, color: '#000', opacity: 1 }}>
+<SmoothCorners corners={{ radius: 16 }} innerBorder={{ width: 2, color: '#000', opacity: 1 }}>
   Solid
 </SmoothCorners>
 
 // Dashed
-<SmoothCorners radius={16} innerBorder={{ width: 2, color: '#000', opacity: 1, style: 'dashed' }}>
+<SmoothCorners corners={{ radius: 16 }} innerBorder={{ width: 2, color: '#000', opacity: 1, style: 'dashed' }}>
   Dashed
 </SmoothCorners>
 
 // Dotted
-<SmoothCorners radius={16} innerBorder={{ width: 2, color: '#000', opacity: 1, style: 'dotted' }}>
+<SmoothCorners corners={{ radius: 16 }} innerBorder={{ width: 2, color: '#000', opacity: 1, style: 'dotted' }}>
   Dotted
 </SmoothCorners>
 
 // Double (width >= 3)
-<SmoothCorners radius={16} innerBorder={{ width: 4, color: '#000', opacity: 1, style: 'double' }}>
+<SmoothCorners corners={{ radius: 16 }} innerBorder={{ width: 4, color: '#000', opacity: 1, style: 'double' }}>
   Double
 </SmoothCorners>
 
 // Groove
-<SmoothCorners radius={16} innerBorder={{ width: 4, color: '#8888cc', opacity: 1, style: 'groove' }}>
+<SmoothCorners corners={{ radius: 16 }} innerBorder={{ width: 4, color: '#8888cc', opacity: 1, style: 'groove' }}>
   Groove
 </SmoothCorners>
 
 // Ridge
-<SmoothCorners radius={16} innerBorder={{ width: 4, color: '#8888cc', opacity: 1, style: 'ridge' }}>
+<SmoothCorners corners={{ radius: 16 }} innerBorder={{ width: 4, color: '#8888cc', opacity: 1, style: 'ridge' }}>
   Ridge
 </SmoothCorners>
 ```
@@ -286,7 +286,7 @@ interface BorderConfig {
 
 ```vue
 <SmoothCorners
-  :radius="20"
+  :corners="{ radius: 20 }"
   :middle-border="{
     width: 2,
     color: {

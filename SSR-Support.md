@@ -77,7 +77,7 @@ In Nuxt, wrap the component in `<ClientOnly>` or use the composable inside a cli
 ```vue
 <template>
   <ClientOnly>
-    <SmoothCorners :radius="20" :smoothing="0.6">
+    <SmoothCorners :corners="{ radius: 20, smoothing: 0.6 }">
       Content
     </SmoothCorners>
   </ClientOnly>

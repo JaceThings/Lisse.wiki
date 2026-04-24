@@ -20,6 +20,7 @@ Figma-quality squircle (smooth corner) rendering for the web. This wiki provides
 
 - [[API Reference]] -- All exported functions and types
 - [[Type Reference]] -- Complete TypeScript type definitions
+- [[Styling Hooks]] -- data-slot and data-state attributes for CSS-driven mount-flicker masking
 - [[How It Works]] -- SVG techniques, rendering pipeline, architecture
 - [[Limitations]] -- What's not supported and why
 - [[SSR Support]] -- Server-side rendering with core/path

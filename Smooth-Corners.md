@@ -20,13 +20,13 @@ Internally, the arc measure shrinks as smoothing increases: `arcMeasure = 90 * (
 
 ```tsx
 // React -- Figma-matching smoothing (default)
-<SmoothCorners radius={20}>...</SmoothCorners>
+<SmoothCorners corners={{ radius: 20 }}>...</SmoothCorners>
 
 // React -- full squircle
-<SmoothCorners radius={20} smoothing={1}>...</SmoothCorners>
+<SmoothCorners corners={{ radius: 20, smoothing: 1 }}>...</SmoothCorners>
 
 // React -- plain circular arcs (same as border-radius)
-<SmoothCorners radius={20} smoothing={0}>...</SmoothCorners>
+<SmoothCorners corners={{ radius: 20, smoothing: 0 }}>...</SmoothCorners>
 ```
 
 ---
@@ -49,10 +49,10 @@ Each corner computes a total "budget" of `p = (1 + smoothing) * radius` pixels a
 
 ```tsx
 // Preserve smoothing (default) -- radius may shrink on small elements
-<SmoothCorners radius={80} preserveSmoothing={true}>...</SmoothCorners>
+<SmoothCorners corners={{ radius: 80, preserveSmoothing: true }}>...</SmoothCorners>
 
 // Preserve radius -- smoothing may be reduced on small elements
-<SmoothCorners radius={80} preserveSmoothing={false}>...</SmoothCorners>
+<SmoothCorners corners={{ radius: 80, preserveSmoothing: false }}>...</SmoothCorners>
 ```
 
 ---
@@ -107,7 +107,7 @@ All four corners share the same radius and smoothing.
 
 ```tsx
 // React component
-<SmoothCorners radius={20} smoothing={0.6}>
+<SmoothCorners corners={{ radius: 20, smoothing: 0.6 }}>
   <p>Hello world</p>
 </SmoothCorners>
 
@@ -119,14 +119,14 @@ return <div ref={ref}>Hello world</div>;
 
 ```vue
 <!-- Vue component -->
-<SmoothCorners :radius="20" :smoothing="0.6">
+<SmoothCorners :corners="{ radius: 20, smoothing: 0.6 }">
   Content
 </SmoothCorners>
 ```
 
 ```svelte
 <!-- Svelte action -->
-<div use:smoothCorners={{ radius: 20, smoothing: 0.6 }}>
+<div use:smoothCorners={{ corners: { radius: 20, smoothing: 0.6 } }}>
   Content
 </div>
 ```
@@ -138,10 +138,12 @@ Each corner gets a different radius, all using default smoothing.
 ```tsx
 // React
 <SmoothCorners
-  topLeft={30}
-  topRight={10}
-  bottomRight={30}
-  bottomLeft={10}
+  corners={{
+    topLeft: 30,
+    topRight: 10,
+    bottomRight: 30,
+    bottomLeft: 10,
+  }}
 >
   Content
 </SmoothCorners>
@@ -149,14 +151,14 @@ Each corner gets a different radius, all using default smoothing.
 
 ```vue
 <!-- Vue -->
-<SmoothCorners :top-left="30" :top-right="10" :bottom-right="30" :bottom-left="10">
+<SmoothCorners :corners="{ topLeft: 30, topRight: 10, bottomRight: 30, bottomLeft: 10 }">
   Content
 </SmoothCorners>
 ```
 
 ```svelte
 <!-- Svelte -->
-<div use:smoothCorners={{ topLeft: 30, topRight: 10, bottomRight: 30, bottomLeft: 10 }}>
+<div use:smoothCorners={{ corners: { topLeft: 30, topRight: 10, bottomRight: 30, bottomLeft: 10 } }}>
   Content
 </div>
 ```
@@ -168,10 +170,12 @@ Combine full `CornerConfig` objects with number shorthands for fine-grained cont
 ```tsx
 // React -- top-left is a full squircle, others use defaults
 <SmoothCorners
-  topLeft={{ radius: 40, smoothing: 1 }}
-  topRight={20}
-  bottomRight={{ radius: 20, preserveSmoothing: false }}
-  bottomLeft={0}
+  corners={{
+    topLeft: { radius: 40, smoothing: 1 },
+    topRight: 20,
+    bottomRight: { radius: 20, preserveSmoothing: false },
+    bottomLeft: 0,
+  }}
 >
   Content
 </SmoothCorners>
@@ -180,10 +184,12 @@ Combine full `CornerConfig` objects with number shorthands for fine-grained cont
 ```svelte
 <!-- Svelte -- equivalent -->
 <div use:smoothCorners={{
-  topLeft: { radius: 40, smoothing: 1 },
-  topRight: 20,
-  bottomRight: { radius: 20, preserveSmoothing: false },
-  bottomLeft: 0,
+  corners: {
+    topLeft: { radius: 40, smoothing: 1 },
+    topRight: 20,
+    bottomRight: { radius: 20, preserveSmoothing: false },
+    bottomLeft: 0,
+  },
 }}>
   Content
 </div>

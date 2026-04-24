@@ -92,7 +92,7 @@ This means you can let auto-effects handle your CSS shadow while explicitly prov
 useSmoothCorners(ref, { radius: 20 }, { autoEffects: false });
 
 // React component
-<SmoothCorners radius={20} autoEffects={false} />
+<SmoothCorners corners={{ radius: 20 }} autoEffects={false} />
 
 // Svelte action
 <div use:smoothCorners={{ corners: { radius: 20 }, autoEffects: false }}>

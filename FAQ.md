@@ -13,7 +13,7 @@ The key formula is `p = (1 + smoothing) * radius`, which determines how far alon
 Yes. The library applies CSS `clip-path: path(...)` to the element, which clips everything inside it -- backgrounds, images, videos, canvas elements, and all child elements. Any visual content within the clipped element will conform to the smooth-corner shape.
 
 ```tsx
-<SmoothCorners radius={24} smoothing={0.6}>
+<SmoothCorners corners={{ radius: 24, smoothing: 0.6 }}>
   <img src="photo.jpg" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
 </SmoothCorners>
 ```
@@ -40,7 +40,7 @@ useSmoothCorners(el, options);
 **Svelte:** The action's `update` method is called when the parameter expression changes.
 
 ```svelte
-<div use:smoothCorners={{ radius: $radius, smoothing: 0.6 }}>
+<div use:smoothCorners={{ corners: { radius: $radius, smoothing: 0.6 } }}>
 ```
 
 The path math runs on every update, which is fast -- it is pure arithmetic with no DOM reads.
@@ -70,7 +70,7 @@ Yes. Smooth corners work with any styling approach. The library reads computed s
 2. `clip-path` is set as an inline style, which coexists with class-based styling
 
 ```tsx
-<SmoothCorners radius={16} className="bg-blue-500 p-4 shadow-lg">
+<SmoothCorners corners={{ radius: 16 }} className="bg-blue-500 p-4 shadow-lg">
   Tailwind-styled content
 </SmoothCorners>
 ```
@@ -103,7 +103,7 @@ This happens immediately on mount, before any transition can fire. CSS transitio
 ```tsx
 // React example
 <SmoothCorners
-  radius={20}
+  corners={{ radius: 20 }}
   autoEffects={false}
   innerBorder={{ width: borderWidth, color: "#000", opacity: 1 }}
 />
@@ -117,7 +117,7 @@ Instead, pass a `GradientConfig` object to the border `color` property:
 
 ```tsx
 <SmoothCorners
-  radius={20}
+  corners={{ radius: 20 }}
   innerBorder={{
     width: 2,
     color: {

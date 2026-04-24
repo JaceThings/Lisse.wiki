@@ -13,12 +13,12 @@ The component is the simplest way to use smooth corners in React. It always rend
 ```tsx
 import { SmoothCorners } from '@lisse/react';
 
-<SmoothCorners radius={20} as="section" className="card">
+<SmoothCorners corners={{ radius: 20 }} as="section" className="card">
   <p>Content</p>
 </SmoothCorners>
 ```
 
-**How it works:** The component creates an internal ref on the content element and a `wrapperRef` on the outer div. The wrapper provides the positioning context for SVG effect overlays (borders, shadows). The `as` prop (default `"div"`) controls the inner element's tag.
+**How it works:** The component creates an internal ref on the content element and a `wrapperRef` on the outer div. The wrapper provides the positioning context for SVG effect overlays (borders, shadows). The `as` prop (default `"div"`) controls the inner element's tag. `asChild` is also available on the component for merging props onto a single child element instead of rendering a wrapper.
 
 **Good for:** Most use cases. Quick to set up, effects work out of the box, and the wrapper div handles positioning automatically.
 
@@ -69,13 +69,13 @@ import { SmoothCorners } from '@lisse/vue';
 </script>
 
 <template>
-  <SmoothCorners :radius="20" :smoothing="0.6">
+  <SmoothCorners :corners="{ radius: 20, smoothing: 0.6 }">
     Content
   </SmoothCorners>
 </template>
 ```
 
-The `as` prop (default `"div"`) controls the inner element's tag.
+The `as` prop (default `"div"`) controls the inner element's tag. `as-child` is also available on the component for merging props onto a single default-slot child.
 
 **Good for:** Declarative template usage. The conditional wrapper keeps the DOM minimal when effects are not needed.
 
@@ -139,7 +139,7 @@ Svelte provides only an **action** -- there is no component wrapper. This is a d
   import { smoothCorners } from '@lisse/svelte';
 </script>
 
-<div use:smoothCorners={{ radius: 20, smoothing: 0.6 }}>
+<div use:smoothCorners={{ corners: { radius: 20, smoothing: 0.6 } }}>
   Content
 </div>
 ```
@@ -172,7 +172,7 @@ The action's `update` method is called automatically when the parameter object c
 </script>
 
 <input type="range" bind:value={radius} min="0" max="60" />
-<div use:smoothCorners={{ radius, smoothing: 0.6 }}>
+<div use:smoothCorners={{ corners: { radius, smoothing: 0.6 } }}>
   Content
 </div>
 ```
