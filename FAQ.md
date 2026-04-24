@@ -6,7 +6,7 @@ CSS `border-radius` creates circular arcs -- each corner is a quarter circle. Th
 
 Smooth corners use superellipse-based curves that match the approach used by Figma and iOS. Each corner is composed of a circular arc *plus* cubic bezier curves that gradually ease the transition into the straight edges. The result is a shape where you cannot tell exactly where the curve ends and the straight edge begins.
 
-The key formula is `p = (1 + smoothing) * radius`, which determines how far along each edge the curve extends. At `smoothing: 0`, you get standard `border-radius` behavior. At `smoothing: 0.6` (the default), you get the Figma-style squircle. At `smoothing: 1`, the arc shrinks to zero and the entire corner is bezier curves.
+The key formula is `p = (1 + smoothing) * radius`, which determines how far along each edge the curve extends. At `smoothing: 0`, you get standard `border-radius` behaviour. At `smoothing: 0.6` (the default), you get the Figma-style squircle. At `smoothing: 1`, the arc shrinks to zero and the entire corner is bezier curves.
 
 ## Does this work with images?
 

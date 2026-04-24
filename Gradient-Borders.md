@@ -76,7 +76,7 @@ CSS `border-image` syntax is intentionally not supported for auto-extraction bec
 
 - The syntax is too complex to reliably parse (angle units like `deg`, `turn`, `grad`; color spaces; interpolation hints).
 - `border-image-slice` semantics have no direct mapping to SVG gradient rendering.
-- Different browsers normalize `border-image` computed values differently.
+- Different browsers normalise `border-image` computed values differently.
 
 To use gradient borders, pass a `GradientConfig` object directly via the effects API.
 

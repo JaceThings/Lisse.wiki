@@ -40,9 +40,9 @@ The stroke is drawn at **2x the specified width** and masked so only the outer h
 
 ### Middle border (`middleBorder`)
 
-The stroke is drawn at **1x the specified width** with no clip or mask. The stroke naturally centers on the path, so half the width sits inside the shape and half sits outside.
+The stroke is drawn at **1x the specified width** with no clip or mask. The stroke naturally centres on the path, so half the width sits inside the shape and half sits outside.
 
-**When to use:** When you want the classic centered-on-path stroke behavior, or when you need the most efficient rendering (no clip/mask overhead).
+**When to use:** When you want the classic centred-on-path stroke behaviour, or when you need the most efficient rendering (no clip/mask overhead).
 
 ```tsx
 <SmoothCorners

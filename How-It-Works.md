@@ -67,7 +67,7 @@ SVG overlays need an absolutely positioned anchor. The `acquirePosition`/`releas
 
 **`acquirePosition(anchor)`:**
 1. If the anchor already has a ref count > 0, increment it and return `true` (already managed)
-2. If the anchor's computed position is `static`, set `anchor.style.position = "relative"` and initialize the ref count to 1
+2. If the anchor's computed position is `static`, set `anchor.style.position = "relative"` and initialise the ref count to 1
 3. If the anchor already has a non-static position (user-set), return `false` -- the position is not touched
 
 **`releasePosition(anchor)`:**

@@ -253,7 +253,7 @@ export interface EffectsConfig {
 |----------------|-----------------------------------|-------------|-----------------------------------------------------------------------------|
 | `innerBorder`  | `BorderConfig`                    | `undefined` | Border rendered inside the shape, clipped to the interior.                  |
 | `outerBorder`  | `BorderConfig`                    | `undefined` | Border rendered outside the shape, masked to the exterior.                  |
-| `middleBorder` | `BorderConfig`                    | `undefined` | Border centered on the shape edge (no clip or mask).                        |
+| `middleBorder` | `BorderConfig`                    | `undefined` | Border centred on the shape edge (no clip or mask).                        |
 | `innerShadow`  | `ShadowConfig \| ShadowConfig[]` | `undefined` | One or more inner (inset) shadows rendered inside the shape.                |
 | `shadow`       | `ShadowConfig \| ShadowConfig[]` | `undefined` | One or more drop shadows rendered behind the element.                       |
 

@@ -14,7 +14,7 @@ This page documents every known limitation, what happens, and why.
 
 **What:** Gradient borders applied via CSS `border-image` are silently ignored during auto-extraction. The border will be stripped but no SVG replacement is created.
 
-**Why:** `getComputedStyle` does not expose structured gradient data that can be reliably parsed. The computed value is a serialized string with browser-specific formatting that would require a full CSS gradient parser.
+**Why:** `getComputedStyle` does not expose structured gradient data that can be reliably parsed. The computed value is a serialised string with browser-specific formatting that would require a full CSS gradient parser.
 
 ### `outline` not read or stripped
 

@@ -5,7 +5,7 @@ Figma-quality squircle (smooth corner) rendering for the web. This wiki provides
 ## Getting Started
 
 - [[Getting Started]] -- Installation, quick start for React, Vue, and Svelte
-- [[Which API Should I Use]] -- Component vs hook/composable/action — when to use which
+- [[Which API Should I Use]] -- Component vs hook/composable/action, and when to use which
 
 ## Features
 

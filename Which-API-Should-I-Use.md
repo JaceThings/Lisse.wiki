@@ -130,7 +130,7 @@ The composable is fully reactive: options and effects can be `Ref` or `computed`
 
 ## Svelte: `smoothCorners` action
 
-Svelte provides only an **action** -- there is no component wrapper. This is a deliberate design choice: Svelte actions are the idiomatic way to attach DOM behavior to existing elements. They introduce no wrapper div and no extra component overhead.
+Svelte provides only an **action** -- there is no component wrapper. This is a deliberate design choice: Svelte actions are the idiomatic way to attach DOM behaviour to existing elements. They introduce no wrapper div and no extra component overhead.
 
 ### Basic usage
 
