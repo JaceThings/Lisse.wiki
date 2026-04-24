@@ -120,11 +120,21 @@ Figma wanted a continuous family from circular (`ξ = 0`) to maximally smooth (`
 
 ## How Sketch does it
 
-Sketch shipped *Smooth Corners* in [version 47, March 2018](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/), as a binary toggle (no smoothing parameter). The blog post talks about *"curvature continuity"* and the iOS look but never names the construction, never says "superellipse", and never claims pixel-equivalence with iOS. The 2024 follow-up [Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/) is a UX retrospective and likewise discloses no maths.
+Sketch shipped *Smooth Corners* in [version 47, March 2018](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/) as a **binary toggle**, no parameter. The original blog post talks about *"curvature continuity"* and the iOS look but never names the construction, never says "superellipse", and never claims pixel-equivalence with iOS. The 2022 follow-up [Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/) is a UX retrospective and likewise discloses no maths.
 
-The widespread claim that "Sketch uses a superellipse" is community folklore, not vendor-confirmed. The fact that there is no smoothing slider is consistent with a fixed-exponent superellipse (which has no parameter), and MartinRGB's companion repo `sketch-smooth-corner-web` treats Sketch's curve as a Lamé-style superellipse — but neither is a primary source.
+The widespread claim that "Sketch uses a superellipse" is community folklore, not vendor-confirmed. The historical lack of a smoothing slider was consistent with a fixed-exponent superellipse (which has no parameter), and MartinRGB's companion repo `sketch-smooth-corner-web` treats Sketch's curve as a Lamé-style superellipse — but neither is a primary source.
 
-No vendor-published Sketch-vs-Figma-vs-Apple comparison exists. Third-party measurements (e.g. [Liam Rosenfeld's *Quest for the Apple Icon Shape*](https://liamrosenfeld.com/posts/apple_icon_quest/)) conclude Apple's mask is in neither family — neither a pure superellipse nor a pure Bézier squircle but a hand-tuned PDF path. So Sketch's superellipse-style approach and Figma's Bézier-shoulders-and-arc approach both *approximate* iOS, in different curve families, both visually convincing. Categorical claims that one is "closer to iOS" are not supported by published measurement.
+### Sketch 2026.1 ("Dublin", April 2026)
+
+Sketch shipped a major corners update in [version 2026.1](https://www.sketch.com/changelog/mac/) on 7 April 2026 (patch 2026.1.1, 15 April). Three changes are relevant here:
+
+- A **0–100 smoothness slider** in the Inspector. The [Corners doc](https://www.sketch.com/docs/symbols-and-styles/styling/corners/) phrases it as *"lower values keep corners closer to a standard rounded arc, while higher values spread the curve further for a softer, more continuous shape."* This makes the feature parametric, like Figma's `ξ`, instead of a binary toggle. Sketch does not publish the numeric mapping, so it is not safe to assume `slider 60 ≈ Figma 0.6`.
+- A new **"Max" corner mode** that pins the radius to half the short side as the layer resizes — *"a capsule stays a capsule at any size."*
+- Smooth corners now *"work on any angle and adapt automatically when a shape lacks room for a full smooth curve,"* explicitly called out for **squircles, capsules, and corners greater than 90°**. See the next section.
+
+The Dublin announcement does not name the underlying construction (no mention of superellipse exponent, no mention of Bézier shoulder length), does not say whether the original 2018 curve was preserved or replaced, and does not compare against Figma. The "uses a superellipse" claim remains folklore even after the slider shipped.
+
+No vendor-published Sketch-vs-Figma-vs-Apple comparison exists. Third-party measurements (e.g. [Liam Rosenfeld's *Quest for the Apple Icon Shape*](https://liamrosenfeld.com/posts/apple_icon_quest/)) conclude Apple's mask is in neither family — neither a pure superellipse nor a pure Bézier squircle but a hand-tuned PDF path. Categorical claims that one tool is "closer to iOS" are not supported by published measurement.
 
 ---
 
@@ -294,6 +304,24 @@ Applies to `@lisse/*` unless noted; most apply to every library in this family.
 
 ---
 
+## Smoothing capsules and pills
+
+A capsule (stadium) is a rectangle whose corner radius equals half its short side, so the two short ends are full semicircles. Smoothing a capsule is a different geometry problem from smoothing a normal corner: there is no straight edge on the short-end side for a Bézier shoulder to splice onto, because the entire end is the curve. A naive smoothing implementation runs out of edge budget and falls back to a circular semicircle.
+
+Different tools handle this differently:
+
+- **Figma** caps out. Once the radius saturates at half the short side, smoothing stops taking effect and the ends revert to circular semicircles. This is well known in the community (see the Figma forum threads in the sources). It is consistent with Figma's `p = (1 + ξ) · R` formula collapsing when there is no remaining straight edge to consume.
+- **Sketch 2026.1 (Dublin)** smooths capsules. The release notes call this out explicitly. Geometry undocumented.
+- **CSS `corner-shape`** smooths capsules implicitly. When `border-radius` saturates, each corner is still drawn as its own superellipse arc within its quadrant, so a saturated `corner-shape: squircle` produces two squircle ends rather than two true semicircles. Free in the construction, no special case.
+- **iOS / Apple components.** No system component is publicly documented as a smoothed capsule. SwiftUI's `Capsule` shape is defined as semicircles. Capsule-shaped controls (search field, segmented control, capsule buttons) appear to use plain semicircular ends.
+- **Lisse** smooths capsules by default. Lisse exposes a `preserveSmoothing` flag that controls what happens when the shoulder length `p = (1 + ξ) · R` exceeds the available edge budget:
+  - `preserveSmoothing: true` (default) compresses the Bézier control points to fit the budget while preserving the chosen smoothing ratio. The capsule renders smoothed.
+  - `preserveSmoothing: false` clamps the smoothing parameter itself to `max = budget / R - 1`, which collapses to `0` on a saturated capsule. This reproduces Figma's cap-out behaviour exactly.
+
+The default is the more useful behaviour for design-system work; the `false` mode exists for cases where Figma-identical rendering on capsules matters more than smoothing them. See [[Smooth Corners]] for the full treatment.
+
+---
+
 ## Comparison
 
 | Concern                                      | `border-radius` | `corner-shape`           | JS/SVG (Lisse, etc.) |
@@ -305,6 +333,7 @@ Applies to `@lisse/*` unless noted; most apply to every library in this family.
 | Pixel match with Figma                       | No              | No                       | Yes                  |
 | Continuous smoothing knob                    | N/A             | Via `superellipse()`     | Yes, 0 to 1          |
 | Concave shapes (`scoop`, `notch`)            | No              | Yes                      | No                   |
+| Smoothed capsules (saturated radii)          | N/A (no smoothing) | Yes (implicit)        | Yes by default; `preserveSmoothing: false` matches Figma's cap-out |
 | `box-shadow` follows shape                   | Yes             | Yes                      | Only via library shadow system |
 | `overflow: hidden` clips to shape            | Yes             | Yes                      | No (`clip-path` clips direct children only) |
 | Painted border follows shape                 | Yes             | Yes                      | No (library stroke instead) |
@@ -351,8 +380,12 @@ Projects with long lifespans should plan to keep JS squircles for designs that r
 ### Figma and Sketch
 
 - [Daniel Furse — Desperately Seeking Squircles](https://www.figma.com/blog/desperately-seeking-squircles/) (Figma, 2018)
-- [Sketch — Introducing Libraries and Smooth Corners in Sketch 47](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/)
-- [Sketch — Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/)
+- [Sketch — Introducing Libraries and Smooth Corners in Sketch 47](https://www.sketch.com/blog/introducing-libraries-and-smooth-corners-in-sketch-47/) (2018, original binary toggle)
+- [Sketch — Behind the scenes of corners](https://www.sketch.com/blog/behind-the-scenes-corners/) (2022)
+- [Sketch Mac changelog](https://www.sketch.com/changelog/mac/) (Dublin 2026.1, slider + capsule support)
+- [Sketch — Corners docs](https://www.sketch.com/docs/symbols-and-styles/styling/corners/)
+- [Figma forum — Applying corner smoothing to a pill shape](https://forum.figma.com/ask-the-community-7/applying-corner-smoothing-to-a-pill-shape-38029)
+- [Figma forum — Corner smoothing on pills](https://forum.figma.com/ask-the-community-7/corner-smoothing-on-pills-13144)
 
 ### Background and approximations
 
