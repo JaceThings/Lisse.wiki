@@ -24,3 +24,7 @@ Figma-quality squircle (smooth corner) rendering for the web. This wiki provides
 - [[Limitations]] -- What's not supported and why
 - [[SSR Support]] -- Server-side rendering with core/path
 - [[FAQ]] -- Common questions and answers
+
+## Background
+
+- [[Corner Shapes Comparison]] -- `border-radius` vs. CSS `corner-shape` vs. JS/SVG squircles
