@@ -324,23 +324,27 @@ The default is the more useful behaviour for design-system work; the `false` mod
 
 ## Comparison
 
-| Concern                                      | `border-radius` | `corner-shape`           | JS/SVG (Lisse, etc.) |
-|----------------------------------------------|-----------------|--------------------------|----------------------|
-| Curve family                                 | Circular arc    | Superellipse (Lamé)      | Bézier shoulders + arc (Figma/Apple family) |
-| Browser support, April 2026                  | Everywhere      | Chromium 139+            | Everywhere with JS   |
-| JS required                                  | No              | No                       | Yes                  |
-| Same family as Apple `.continuous`           | No              | No                       | Yes                  |
-| Pixel match with Figma                       | No              | No                       | Yes                  |
-| Continuous smoothing knob                    | N/A             | Via `superellipse()`     | Yes, 0 to 1          |
-| Concave shapes (`scoop`, `notch`)            | No              | Yes                      | No                   |
-| Smoothed capsules (saturated radii)          | N/A (no smoothing) | Yes (implicit)        | Yes by default; `preserveSmoothing: false` matches Figma's cap-out |
-| `box-shadow` follows shape                   | Yes             | Yes                      | Only via library shadow system |
-| `overflow: hidden` clips to shape            | Yes             | Yes                      | No (`clip-path` clips direct children only) |
-| Painted border follows shape                 | Yes             | Yes                      | No (library stroke instead) |
-| CSS transition of radius                     | Smooth          | Smooth within shape      | Per-frame regeneration |
-| Works without DOM (SSR)                      | Yes             | Yes                      | Needs width and height |
-| Bundle cost                                  | 0               | 0                        | 2-6 kB               |
-| Extra DOM nodes per element                  | 0               | 0                        | 1-2 SVGs, plus wrapper if used |
+The **Winner** column marks the option that actually wins the row, not the option this wiki would prefer. Ties are listed in full; `—` means the row is descriptive with no winner.
+
+| Concern                                      | `border-radius` | `corner-shape`           | JS/SVG (Lisse, etc.) | Winner |
+|----------------------------------------------|-----------------|--------------------------|----------------------|--------|
+| Curve family                                 | Circular arc    | Superellipse (Lamé)      | Bézier shoulders + arc (Figma/Apple family) | — |
+| Browser support, April 2026                  | Everywhere      | Chromium 139+            | Everywhere with JS   | `border-radius` |
+| JS required                                  | No              | No                       | Yes                  | `border-radius`, `corner-shape` |
+| Same family as Apple `.continuous`           | No              | No                       | Yes                  | Lisse |
+| Pixel match with Figma                       | No              | No                       | Yes                  | Lisse |
+| Continuous smoothing knob                    | N/A             | Via `superellipse()`     | Yes, 0 to 1          | `corner-shape`, Lisse |
+| Concave shapes (`scoop`, `notch`)            | No              | Yes                      | No                   | `corner-shape` |
+| Smoothed capsules (saturated radii)          | N/A (no smoothing) | Yes (implicit)        | Yes by default; `preserveSmoothing: false` matches Figma's cap-out | `corner-shape`, Lisse |
+| `box-shadow` follows shape                   | Yes             | Yes                      | Only via library shadow system | `border-radius`, `corner-shape` |
+| `overflow: hidden` clips to shape            | Yes             | Yes                      | No (`clip-path` clips direct children only) | `border-radius`, `corner-shape` |
+| Painted border follows shape                 | Yes             | Yes                      | No (library stroke instead) | `border-radius`, `corner-shape` |
+| CSS transition of radius                     | Smooth          | Smooth within shape      | Per-frame regeneration | `border-radius` |
+| Works without DOM (SSR)                      | Yes             | Yes                      | Needs width and height | `border-radius`, `corner-shape` |
+| Bundle cost                                  | 0               | 0                        | 2-6 kB               | `border-radius`, `corner-shape` |
+| Extra DOM nodes per element                  | 0               | 0                        | 1-2 SVGs, plus wrapper if used | `border-radius`, `corner-shape` |
+
+Read the table as a decision matrix, not a scoreboard. Lisse wins on **curve fidelity** (Apple's family, Figma pixel-match, smoothing knob, capsule smoothing). `corner-shape` wins on **feature range and native composition** (concave shapes, shadow/border/overflow all following the shape, zero bundle cost) wherever Chromium is the target. `border-radius` wins on **reach, simplicity, and animation** and is the right answer whenever a circular arc is acceptable. Which row matters depends on the brief.
 
 ---
 
