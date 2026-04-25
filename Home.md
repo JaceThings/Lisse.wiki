@@ -28,6 +28,7 @@ Figma-quality squircle (smooth corner) rendering for the web. This wiki provides
 - [[Styling Hooks]] -- data-slot and data-state attributes for CSS-driven mount-flicker masking
 - [[How It Works]] -- SVG techniques, rendering pipeline, architecture
 - [[Performance]] -- Benchmarks and runtime cost of path generation and effects
+- [[Animation Performance]] -- Browser-side cost during animation, why Safari handles it differently, and the View Transitions pattern
 - [[Limitations]] -- What's not supported and why
 - [[SSR Support]] -- Server-side rendering with core/path
 - [[FAQ]] -- Common questions and answers
