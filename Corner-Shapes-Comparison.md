@@ -94,6 +94,123 @@ The community-confirmed picture, primarily from Manfred Schwind (who introspecte
 
 There is no public Apple-authored source describing the maths. If a wiki, blog post, or design system doc tells you Apple uses a superellipse with `n = 5.2`, what they mean is *"if you fit a superellipse to the icon by eye, n ≈ 5 is the closest single-parameter fit"*. The icon is not in the superellipse family.
 
+### How the formula was decoded
+
+Apple has never published the construction. The current public understanding accumulated over roughly a decade of community reverse-engineering, summarised here in the order it happened.
+
+The first sightings came within days of the iOS 7 launch in June 2013. Designers noticed the new icon mask was not a quarter-arc. Marc Edwards (Bjango) fit a superellipse to the icon in OS X Grapher and shared the [PSD on Dribbble](https://dribbble.com/shots/1127699-iOS-7-icon-shape-PSD); [Marco Arment](https://marco.org/2013/06/19/ios7-superellipse) propagated the "`n ≈ 5` superellipse" reading to a wider audience; [Oliver Drobnik](https://www.cocoanetics.com/2013/06/ios-7-icon-squircle/) and [PaintCode](https://www.paintcodeapp.com/news/code-for-ios-7-rounded-rectangles) shipped the first reproductions in code, `UIBezierPath` categories that drew shapes visually close to Apple's. None of these had access to Apple's source.
+
+The decisive contribution came shortly afterwards from [Manfred Schwind's *Exploring iOS 7 Rounded Corners*](https://web.archive.org/web/20221217211041/http://www.mani.de/backstage/?p=483) (the original blog post at `www.mani.de/backstage/?p=483` currently returns HTTP 500; the Wayback snapshot is the canonical citation). Schwind realised iOS exposes the `.continuous` mask through `UIBezierPath(roundedRect:cornerRadius:)`, which returns a `CGPath`. By walking the path at runtime with `CGPathApply`, he dumped every `MoveTo`, `LineTo`, and `CurveTo` operation Apple's renderer emitted. His post is where the floating-point control-point coordinates first appear in public, where the asymmetric straight segment is first noted, and where the three-segment-per-corner structure is first proven. Every subsequent writeup, including Furse's, references this extraction.
+
+In 2014, [Mike Swanson](https://blog.mikeswanson.com/unleashing-genetic-algorithms-on-the-ios-7-icon/) took the on-device icon mask as a fixed pixel target and ran a genetic algorithm over candidate curve families: superellipses with varying `n`, parametric quartics, blended ellipses. No superellipse exponent reached the target mask, and the best fit always left a measurable residual. Bézier-plus-arc constructions did reach it. The question shifted from "what exponent does Apple use" to "what construction family is this".
+
+[Daniel Furse's 2018 *Desperately Seeking Squircles*](https://www.figma.com/blog/desperately-seeking-squircles/) on the Figma blog is the canonical synthesis. Figma had reproduced Schwind's extraction in-house, confirmed the path was not closed-form, but wanted the family with a continuous smoothing parameter. Under the constraints "Bézier shoulders, arc in the middle, `G²` continuous at the joins", [MartinRGB](https://github.com/MartinRGB/Figma_Squircles_Approximation) worked out the algebra and Furse reduced it to a single `(R, s)` parameterisation. That algebra is reproduced in [`packages/core/src/corner-params.ts`](https://github.com/JaceThings/Lisse/blob/main/packages/core/src/corner-params.ts) of this repository, and in every comparable library, including [phamfoo/figma-squircle](https://github.com/phamfoo/figma-squircle), [sanalabs/corner-smoothing](https://github.com/sanalabs/corner-smoothing), and [howshea/smooth_corner](https://github.com/howshea/smooth_corner) for Flutter.
+
+Pixel-level validation followed in 2021. [Liam Rosenfeld's *Quest for the Apple Icon Shape*](https://liamrosenfeld.com/posts/apple_icon_quest/) rendered Apple's mask at `1024 × 1024`, sampled the silhouette to sub-pixel precision, and compared it against both the pure-superellipse and the Furse / MartinRGB outputs. The asymmetry is measurable and not a sampling artefact; neither pure family reaches zero residual against the pixel data. Rosenfeld concludes that Apple's path is best modelled as a hand-tuned PDF curve within the Bézier-plus-arc family, with one-sided tweaks that no symmetric formula recovers exactly.
+
+Twelve years after his 2013 fit, [Marc Edwards](https://mastodon.social/@marcedwards/115172616125418901) measured the iOS 26 icon mask: a noticeably larger radius (~25% of side versus ~22% in iOS 7), retuned constants, but the same Bézier-plus-arc family. Apple shipped the [SwiftUI `ConcentricRectangle`](https://developer.apple.com/documentation/swiftui/concentricrectangle) container-relative API at the same time, explained in detail by [Natalia Panferova](https://nilcoalescing.com/blog/ConcentricRectangleInSwiftUI/); it still presumes a continuous-curvature mask. No iOS version has changed the construction family. Only the constants within it have moved.
+
+### Why "Apple's formula" is a misleading phrase
+
+A formula in the textbook sense is a closed-form parametric expression: `R` and a smoothing parameter go in, coordinates come out. The decoded picture above shows that Apple's path is piecewise (three segments per corner, not a single equation); that it is asymmetric in a way no two-parameter `(R, s)` construction reproduces; and that it is retuned across iOS releases without the construction family changing.
+
+There is therefore no canonical `apple_squircle(x, y, R)` that holds across versions. The accurate answer to "what formula does Apple use" is "a Bézier-plus-arc family with constants that vary by OS version and a one-sided straight-segment quirk that no clean derivation predicts". The Figma / `figma-squircle` / Lisse closed form is the closest publishable construction, and it is what the rest of the ecosystem implements, but it is a clean reimplementation of the family rather than a transcription of Apple's exact mask.
+
+### The maths in detail
+
+Place a single corner at the origin with its two adjacent edges along the negative-`x` and negative-`y` axes. Let `R` be the nominal corner radius and `s ∈ [0, 1]` the smoothing parameter (Figma's `cornerSmoothing` per the [Figma squircle blog post](https://www.figma.com/blog/desperately-seeking-squircles/); Apple's `.continuous` empirically fits `s ≈ 0.6`, the value Furse describes as "just about nail[ing] the iOS shape"). The path traces three segments from one edge to the other: a cubic Bézier shoulder `B₁(t)` running from `(−p, 0)` to the start of the arc, with shoulder length `p = (1 + s) · R` along the edge; a circular arc of radius `R` centred at `(−R, −R)`, subtending angle `θ = (π/2) · (1 − s)`; and a second cubic Bézier shoulder `B₂(t)` that mirrors `B₁` across the corner's 45° bisector.
+
+The two arc endpoints sit on the 45° bisector at angles `π/4 ∓ θ/2` from the centre. Their straight-line chord has length `2 · R · sin(θ/2)`; its projection onto the edge direction (the variable `arcSectionLength` in the source) is
+
+```
+ℓ_edge = √2 · R · sin(θ/2)
+```
+
+The free parameters of the two cubic Béziers are fixed by four continuity conditions, expressed in the standard `G¹` / `G²` [geometric-continuity vocabulary](https://en.wikipedia.org/wiki/Smoothness#Geometric_continuity) (canonical reference: Gerald Farin, [*Curves and Surfaces for CAGD*](https://www.farinhansford.com/books/cagd/), Morgan Kaufmann, 5th ed., ch. 11). At the edge join, `B₁'(0)` must be parallel to the edge, giving curvature `κ = 0` at the start (this is `G¹`). At the arc join, `κ(B₁, 1)` must equal `1/R`, exactly matching the arc (this is `G²`).
+
+For a cubic Bézier with control points `P₀, P₁, P₂, P₃`, the standard curvature formula ([Pomax, *A Primer on Bézier Curves*, §Curvature](https://pomax.github.io/bezierinfo/#curvature); also [Wikipedia](https://en.wikipedia.org/wiki/B%C3%A9zier_curve#General_definition)) is
+
+```
+κ(t) = |B'(t) × B''(t)| / |B'(t)|³
+```
+
+so `κ(0) = (2/3) · |(P₁ − P₀) × (P₂ − P₁)| / |P₁ − P₀|³`, and the constraint `κ(0) = 0` forces `P₀`, `P₁`, `P₂` collinear (the cross-product vanishes when the perpendicular component of `P₂ − P₁` to the tangent at `P₀` is zero). The `κ(1) = 1/R` constraint at the arc join is an algebraic relation on the perpendicular component of `P₂ − P₃` to the arc tangent.
+
+These four conditions collapse the construction to four scalar lengths per shoulder. Let `ω = (π/4) · s`. The [MartinRGB derivation](https://github.com/MartinRGB/Figma_Squircles_Approximation), reproduced in [phamfoo's figma-squircle](https://github.com/phamfoo/figma-squircle) and used verbatim by Lisse, gives
+
+```
+ω      = (π/4) · s
+q      = R · tan(ω/2)
+c      = q · cos(ω)
+d      = q · sin(ω)
+b      = (p − ℓ_edge − c − d) / 3
+a      = 2 · b
+```
+
+See [`packages/core/src/corner-params.ts`](https://github.com/JaceThings/Lisse/blob/main/packages/core/src/corner-params.ts) for the implementation. The SVG path then assembles as `M …  C …  A …  C …` with these lengths threaded through.
+
+The construction degenerates cleanly at the endpoints of the smoothing range. At `s = 0`, all of `ω`, `q`, `c`, `d`, `b`, `a` are zero, `θ = π/2`, the Béziers collapse to zero length, and the path becomes a single quarter-arc of radius `R`. This is the `border-radius` case. At `s = 1`, `ω = π/4` and `θ = 0`. The arc collapses to a point, and the two Béziers meet directly at the apex with `G²` continuity. This is the maximum-smoothness Figma squircle.
+
+### Curvature topology: why no superellipse can match this
+
+The curvature of a planar curve is its second-order shape signature. Two curves with identical boundary points but different `κ(s)` profiles are genuinely different curves.
+
+A [superellipse](https://en.wikipedia.org/wiki/Superellipse) `|x/R|ⁿ + |y/R|ⁿ = 1` has unimodal curvature. Tracing arc length `s` from one axis crossing to the other, `κ(s)` rises monotonically from `0`, peaks once at the 45° apex, and falls back to `0`. For any exponent `n > 1`, the curve is smooth and convex with `κ` symmetric about the apex (the [Lamé curve curvature derivation](https://mathworld.wolfram.com/Superellipse.html) gives this directly), and the plot is a single bump:
+
+```
+κ(s) ↑                  superellipse
+     │            ╱╲
+     │           ╱  ╲
+     │          ╱    ╲
+   0 ┤─────────╱      ╲─────────
+     └─edge───┴──curve──┴───edge─→  s
+```
+
+Apple's piecewise construction has trapezoidal curvature:
+
+```
+κ(s) ↑                  Apple / Figma
+ 1/R ┤         ┌────────────┐               ← arc segment
+     │        ╱              ╲              (constant κ = 1/R)
+     │       ╱                ╲
+   0 ┤──────┘                  └──────      ← straight edges
+     └─edge─┴─B─┴── arc ──┴─B─┴─edge─→  s
+```
+
+The arc segment carries curvature exactly `1/R` for its entire length. No superellipse, for any `n`, has a flat region of constant non-zero curvature; that is a property of the family. The two curve families are distinguishable by their second-derivative profiles, not by their boundary points.
+
+This is the precise sense in which the Apple / Figma family is not in the superellipse family. The folklore exponent `n ≈ 5` is the single-parameter superellipse that minimises L² area mismatch against the iOS icon mask (see Swanson's GA survey and Rosenfeld's pixel measurement in *How the formula was decoded* above), not a mathematical equivalence. The fit residual never reaches zero, because the two curvature topologies are incompatible. Tuning `n` further does not help, because the bump-vs-plateau distinction is invariant under any reparameterisation of `n`.
+
+### The asymmetry
+
+The construction above is symmetric: the two Bézier shoulders mirror exactly across the 45° bisector. [Manfred Schwind's `CGPath` extraction](https://web.archive.org/web/20221217211041/http://www.mani.de/backstage/?p=483) of `UIBezierPath(roundedRect:cornerRadius:)`, the on-device routine Apple uses to render `.continuous` corners, shows that Apple's actual path is not symmetric. One shoulder carries a vestigial straight segment of length `≈ 0.05·R` between its Bézier and the arc. Daniel Furse, [reproducing the extraction in *Desperately Seeking Squircles*](https://www.figma.com/blog/desperately-seeking-squircles/) (Figma blog, 2018), calls this "a minuscule straight segment which clearly doesn't belong". A clean symmetric closed-form construction either includes such a segment on both sides or neither; Apple's includes it on one.
+
+This is the most direct evidence that Apple's path is not the output of the four-constraint closed-form construction above. The minimum closed-form model that fits Apple's extracted path needs seven parameters (three per shoulder plus the arc angle), one of which is the spurious straight-segment length on the "buggy" side. Figma chose to drop the artefact when reimplementing the family (Furse's "without the quirks"), which is why Figma's curve is symmetric and Apple's is not. At icon scale the visual difference is sub-pixel; [Liam Rosenfeld's measurement](https://liamrosenfeld.com/posts/apple_icon_quest/) at `1024 × 1024` shows it as measurable but visually imperceptible, preserved across every iOS version from 7 through at least 18, and very likely 26, modulo the retuned constants noted above.
+
+### Why this matters for the `corner-shape: squircle` spec
+
+CSS `corner-shape: squircle` is defined by the [css-borders-4 spec](https://drafts.csswg.org/css-borders-4/#corner-shape), with `superellipse(K)` defined by
+
+```
+∣x / a∣^(2^K) + ∣y / b∣^(2^K) = 1
+```
+
+so `superellipse(infinity)` is a literal square, and the spec binds the keyword `squircle` to `superellipse(2)`, giving exponent `2² = 4`. By the curvature-topology argument above, the curve has unimodal `κ(s)` for any `K`, including the spec's `K = 2` and the `K = log₂(5) ≈ 2.322` value that approximates the iOS folklore `n ≈ 5`. No setting of the `superellipse()` `K` parameter produces a flat curvature plateau. The spec is mathematically self-consistent in producing a superellipse and inconsistent with reproducing Apple's iOS shape; those are two different goals, and the spec optimised for the first.
+
+The standardisation history is traceable through public discussion:
+
+- [csswg-drafts #6296](https://github.com/w3c/csswg-drafts/issues/6296): original 2021 request to add squircle/superellipse to css-backgrounds.
+- [csswg-drafts #10993](https://github.com/w3c/csswg-drafts/issues/10993): Fernando Serboncini's October 2024 proposal that became the current spec. This is the working thread where the `2^K` parameterisation was debated and adopted.
+- [csswg-drafts #11609](https://github.com/w3c/csswg-drafts/issues/11609): WG resolution on the `superellipse()` parameter range.
+- [Lea Verou's pre-spec corner-shape demo](https://projects.verou.me/corner-shape/): an SVG prototype that predates the property.
+- [Noam Rosenthal, *The corner cases of implementing CSS corner-shape in Blink*](https://developer.chrome.com/blog/implementing-corner-shape) (Chrome Developers blog, Feb 2026): the implementer's writeup, explaining why the `2^K` form was chosen, how interpolation behaves, and the open questions for the next revision.
+- [Chrome Platform Status #5357329815699456](https://chromestatus.com/feature/5357329815699456): shipped in Chrome 139.
+- [Mozilla Bugzilla #1726232](https://bugzilla.mozilla.org/show_bug.cgi?id=1726232): Firefox tracking bug, with [#2005007 (parsing, ASSIGNED)](https://bugzilla.mozilla.org/show_bug.cgi?id=2005007) and [#2035317 (rendering, ASSIGNED)](https://bugzilla.mozilla.org/show_bug.cgi?id=2035317) split out.
+- [WebKit standards-positions #229](https://github.com/WebKit/standards-positions/issues/229): Safari position.
+- [MDN `corner-shape`](https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape) and [MDN `superellipse()`](https://developer.mozilla.org/en-US/docs/Web/CSS/superellipse): current reference docs.
+
+None of these threads claim the spec reproduces Apple's iOS shape. The spec's stated goal is a single closed-form superellipse with full interpolation, which is a more general target than matching Apple's continuous-curvature mask.
+
 ---
 
 ## How Figma does it
