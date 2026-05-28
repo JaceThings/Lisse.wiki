@@ -430,12 +430,12 @@ Different tools handle this differently:
 - **Figma** caps out. Once the radius saturates at half the short side, smoothing stops taking effect and the ends revert to circular semicircles. This is well known in the community (see the Figma forum threads in the sources). It is consistent with Figma's `p = (1 + ξ) · R` formula collapsing when there is no remaining straight edge to consume.
 - **Sketch 2026.1 (Dublin)** smooths capsules. The release notes call this out explicitly. Geometry undocumented.
 - **CSS `corner-shape`** smooths capsules implicitly. When `border-radius` saturates, each corner is still drawn as its own superellipse arc within its quadrant, so a saturated `corner-shape: squircle` produces two squircle ends rather than two true semicircles. Free in the construction, no special case.
-- **iOS / Apple components.** No system component is publicly documented as a smoothed capsule. SwiftUI's `Capsule` shape is defined as semicircles. Capsule-shaped controls (search field, segmented control, capsule buttons) appear to use plain semicircular ends.
-- **Lisse** smooths capsules by default. Lisse exposes a `preserveSmoothing` flag that controls what happens when the shoulder length `p = (1 + ξ) · R` exceeds the available edge budget:
-  - `preserveSmoothing: true` (default) compresses the Bézier control points to fit the budget while preserving the chosen smoothing ratio. The capsule renders smoothed.
-  - `preserveSmoothing: false` clamps the smoothing parameter itself to `max = budget / R - 1`, which collapses to `0` on a saturated capsule. This reproduces Figma's cap-out behaviour exactly.
+- **iOS / Apple components.** SwiftUI's `Capsule` ships an opt-in continuous variant: `init(style: RoundedCornerStyle = .circular)`, where `.continuous` requests "continuously varying" curvature (Apple Developer documentation, available since iOS 13). The default style is `.circular`, but the type explicitly carries a smoothed mode — so the claim that the shape is "defined as semicircles" overstates the case. Apple has not documented any first-party control (search field, segmented control, capsule buttons) as using `.continuous`, and visual teardowns generally show plain semicircular ends. Third-party reverse-engineering of the Dynamic Island reports a superellipse rather than a stadium, but Apple has not commented.
+- **Lisse** runs its smoothing math on capsules, but the visual result is effectively a semicircle. The `preserveSmoothing` flag controls what happens when the shoulder length `p = (1 + ξ) · R` exceeds the available edge budget:
+  - `preserveSmoothing: true` (default) compresses the Bézier control points to fit the budget while preserving the chosen smoothing ratio. The path data carries non-zero shoulder cubics, but at `R = H/2` the budget equals `R`, so the shoulders have no straight edge to extend into. The resulting curve sits within ~0.05% of a pure circular arc (≈0.05 px on a 100 px radius) — sub-pixel at any rendering size you'll actually use. Mathematically smoothed; visually a semicircle.
+  - `preserveSmoothing: false` clamps the smoothing parameter itself to `max = budget / R - 1`, which collapses to `0` on a saturated capsule. This reproduces Figma's cap-out behaviour exactly, and the emitted path is the pure-arc string.
 
-The default is the more useful behaviour for design-system work; the `false` mode exists for cases where Figma-identical rendering on capsules matters more than smoothing them. See [[Smooth Corners]] for the full treatment.
+In practice the two modes are visually indistinguishable on a capsule; the `false` mode just emits a cleaner path. We know this isn't what most people expect when they enable smoothing on a capsule, and it's on the roadmap: a future Lisse update will add proper capsule-aware smoothing (treating the short-end semicircle as the geometry to smooth rather than relying on the per-corner edge budget), so the default behaviour matches the intent — a visibly smoothed capsule, not a mathematically smoothed one. See [[Smooth Corners]] for the full treatment.
 
 ---
 
@@ -452,7 +452,7 @@ The **Winner** column marks the option that actually wins the row, not the optio
 | Pixel match with Figma                       | No              | No                       | Yes                  | Lisse |
 | Continuous smoothing knob                    | N/A             | Via `superellipse()`     | Yes, 0 to 1          | `corner‑shape`, Lisse |
 | Concave shapes (`scoop`, `notch`)            | No              | Yes                      | No                   | `corner‑shape` |
-| Smoothed capsules (saturated radii)          | N/A (no smoothing) | Yes (implicit)        | Yes by default; `preserveSmoothing: false` matches Figma's cap-out | `corner‑shape`, Lisse |
+| Smoothed capsules (saturated radii)          | N/A (no smoothing) | Yes (implicit)        | Mathematically yes, visually ~0.05 % off a pure arc; see note below | `corner‑shape` |
 | `box-shadow` follows shape                   | Yes             | Yes                      | Only via library shadow system | Native CSS |
 | `overflow: hidden` clips to shape            | Yes             | Yes                      | No (`clip-path` clips direct children only) | Native CSS |
 | Painted border follows shape                 | Yes             | Yes                      | No (library stroke instead) | Native CSS |
@@ -461,7 +461,7 @@ The **Winner** column marks the option that actually wins the row, not the optio
 | Bundle cost                                  | 0               | 0                        | 2-6 kB               | Native CSS |
 | Extra DOM nodes per element                  | 0               | 0                        | 1-2 SVGs, plus wrapper if used | Native CSS |
 
-Read the table as a decision matrix, not a scoreboard. Lisse wins on **curve fidelity** (Apple's family, Figma pixel-match, smoothing knob, capsule smoothing). `corner-shape` wins on **feature range and native composition** (concave shapes, shadow/border/overflow all following the shape, zero bundle cost) wherever Chromium is the target. `border-radius` wins on **reach and animation** and is the right answer whenever a circular arc is acceptable. Which row matters depends on the brief.
+Read the table as a decision matrix, not a scoreboard. Lisse wins on **curve fidelity** (Apple's family, Figma pixel-match, smoothing knob) but not yet on capsules — its current capsule output is mathematically smoothed and visually a semicircle, which isn't what most people expect from a "smoothed capsule"; a future update will add proper capsule-aware geometry to bring the default in line with that expectation. `corner-shape` wins on **feature range and native composition** (concave shapes, shadow/border/overflow all following the shape, zero bundle cost, visibly smoothed capsules) wherever Chromium is the target. `border-radius` wins on **reach and animation** and is the right answer whenever a circular arc is acceptable. Which row matters depends on the brief.
 
 ---
 
