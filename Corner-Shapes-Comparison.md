@@ -441,7 +441,7 @@ In practice the two modes are visually indistinguishable on a capsule; the `fals
 
 ## Comparison
 
-The **Winner** column marks the option that actually wins the row, not the option this wiki would prefer. "Native CSS" means both `border-radius` and `corner-shape` tie. `--` means the row is descriptive with no winner.
+The **Winner** column marks the option that actually wins the row, not the option this wiki would prefer. "Native CSS" means both `border-radius` and `corner-shape` tie. `N/A` means the row is descriptive with no winner.
 
 | Concern                                      | `border-radius` | `corner-shape`           | JS/SVG (Lisse, etc.) | Winner |
 |----------------------------------------------|-----------------|--------------------------|----------------------|--------|
