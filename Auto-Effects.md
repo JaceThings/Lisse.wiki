@@ -51,7 +51,7 @@ el.style.paddingRight = (paddingRight + borderRightW) + "px";
 // ... and so on for bottom and left
 ```
 
-**Why this is necessary:** In content-box sizing, the border sits *outside* the content area -- the content dimensions exclude the border. When the border is removed, the element's total size shrinks by the border width on each side, causing layout shift. Adding the border width to padding compensates for this, keeping the element's overall dimensions stable.
+**Why this is necessary:** In content-box sizing, the border sits *outside* the content area: the content dimensions exclude the border. When the border is removed, the element's total size shrinks by the border width on each side, causing layout shift. Adding the border width to padding compensates for this, keeping the element's overall dimensions stable.
 
 This compensation is skipped for `border-box` elements because their total size already includes the border.
 
@@ -105,7 +105,7 @@ useSmoothCorners(el, { radius: 20 }, { autoEffects: false });
 
 ### Per-side borders not supported
 
-Only the top border is read (`borderTopStyle`, `borderTopWidth`, `borderTopColor`). **Why:** The squircle path is a single continuous curve -- it has no distinct "top", "right", "bottom", or "left" sides, so per-side border values cannot be mapped to separate regions of the shape.
+Only the top border is read (`borderTopStyle`, `borderTopWidth`, `borderTopColor`). **Why:** The squircle path is a single continuous curve: it has no distinct "top", "right", "bottom", or "left" sides, so per-side border values cannot be mapped to separate regions of the shape.
 
 ### `border-image` not detected
 

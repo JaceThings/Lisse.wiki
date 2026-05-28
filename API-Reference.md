@@ -36,8 +36,8 @@ const clipPath = generateClipPath(200, 100, { radius: 20, smoothing: 0.6 });
 
 Compute the Bezier curve control points for a single corner.
 
-**Parameters:** `CornerParams` -- `{ cornerRadius, cornerSmoothing, preserveSmoothing, roundingAndSmoothingBudget }`
-**Returns:** `CornerPathParams` -- `{ a, b, c, d, p, cornerRadius, arcSectionLength }`
+**Parameters:** `CornerParams` (`{ cornerRadius, cornerSmoothing, preserveSmoothing, roundingAndSmoothingBudget }`)
+**Returns:** `CornerPathParams` (`{ a, b, c, d, p, cornerRadius, arcSectionLength }`)
 
 ### `distributeAndNormalize(rect)`
 
@@ -83,7 +83,7 @@ handle.destroy();
 ```
 
 **Parameters:** `anchor: HTMLElement`
-**Returns:** [[Type Reference#DropShadowHandle|DropShadowHandle]] -- `update` accepts `ShadowConfig | ShadowConfig[]`
+**Returns:** [[Type Reference#DropShadowHandle|DropShadowHandle]] (`update` accepts `ShadowConfig | ShadowConfig[]`)
 
 ### `observeResize(element, callback)`
 
@@ -155,7 +155,7 @@ Parse a computed `box-shadow` string into arrays of outer and inset shadow confi
 
 Ref-counted helper that sets `position: relative` on an element if it has `position: static`. Multiple calls increment a counter. See [[How It Works]] for details.
 
-**Returns:** `boolean` -- `true` if position was changed
+**Returns:** `boolean` (`true` if position was changed)
 
 ### `releasePosition(anchor)`
 

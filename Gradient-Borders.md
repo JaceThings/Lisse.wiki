@@ -16,9 +16,9 @@ type GradientConfig = LinearGradientConfig | RadialGradientConfig;
 
 | Property | Type             | Default | Description |
 |----------|------------------|---------|-------------|
-| `type`   | `"linear"`       | --      | Discriminant. Must be `"linear"`. |
+| `type`   | `"linear"`       | N/A      | Discriminant. Must be `"linear"`. |
 | `angle`  | `number`         | `0`     | Angle in CSS-convention degrees. `0` = bottom-to-top, `90` = left-to-right. |
-| `stops`  | `GradientStop[]` | --      | Array of color stops (at least two recommended). |
+| `stops`  | `GradientStop[]` | N/A      | Array of color stops (at least two recommended). |
 
 The angle is converted to SVG `<linearGradient>` coordinates (`x1`/`y1`/`x2`/`y2`) using the formula `mathAngle = 90 - angleDeg`, then projecting onto the unit square.
 
@@ -26,18 +26,18 @@ The angle is converted to SVG `<linearGradient>` coordinates (`x1`/`y1`/`x2`/`y2
 
 | Property | Type             | Default | Description |
 |----------|------------------|---------|-------------|
-| `type`   | `"radial"`       | --      | Discriminant. Must be `"radial"`. |
+| `type`   | `"radial"`       | N/A      | Discriminant. Must be `"radial"`. |
 | `cx`     | `number`         | `0.5`   | Horizontal center, 0-1 relative to the element. |
 | `cy`     | `number`         | `0.5`   | Vertical center, 0-1 relative to the element. |
 | `r`      | `number`         | `0.5`   | Radius, 0-1 relative to the element. |
-| `stops`  | `GradientStop[]` | --      | Array of color stops. |
+| `stops`  | `GradientStop[]` | N/A      | Array of color stops. |
 
 ### `GradientStop`
 
 | Property  | Type     | Default | Description |
 |-----------|----------|---------|-------------|
-| `offset`  | `number` | --      | Position within the gradient, 0 to 1. |
-| `color`   | `string` | --      | Hex color. Both 3-digit (`#f00`) and 6-digit (`#ff0000`) formats are accepted. 3-digit hex is expanded internally to 6-digit. |
+| `offset`  | `number` | N/A      | Position within the gradient, 0 to 1. |
+| `color`   | `string` | N/A      | Hex color. Both 3-digit (`#f00`) and 6-digit (`#ff0000`) formats are accepted. 3-digit hex is expanded internally to 6-digit. |
 | `opacity` | `number` | `1`     | Stop opacity, 0 to 1. Rendered as the `stop-opacity` SVG attribute when not equal to 1. |
 
 ## Compatible Border Styles
@@ -55,7 +55,7 @@ Gradient borders work with all six supported border styles:
 
 When `groove` or `ridge` style is combined with a gradient color, the library creates a **darkened copy** of the entire gradient for the 3D effect. Each stop's color is darkened by multiplying every RGB channel by 2/3 (matching Firefox's groove/ridge algorithm). Pure black (`#000000`) maps to `#4c4c4c` as a special case.
 
-Internally, two separate SVG gradient definitions are created: one for the base layer and one for the overlay layer. The groove style uses the darkened gradient on the full-width base stroke and the original gradient on a half-width overlay. Ridge reverses this -- the original gradient on the base and the darkened gradient on the overlay.
+Internally, two separate SVG gradient definitions are created: one for the base layer and one for the overlay layer. The groove style uses the darkened gradient on the full-width base stroke and the original gradient on a half-width overlay. Ridge reverses this: the original gradient on the base and the darkened gradient on the overlay.
 
 ## How It Works
 

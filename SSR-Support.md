@@ -51,7 +51,7 @@ The React package build includes a `"use client"` banner at the top of every out
 For server-side path generation (e.g., generating inline styles in a Server Component):
 
 ```tsx
-// app/page.tsx (Server Component -- no "use client" needed)
+// app/page.tsx (Server Component: no "use client" needed)
 import { generateClipPath } from "@lisse/core/path";
 
 export default function Page() {
@@ -97,7 +97,7 @@ export default defineEventHandler(() => {
 
 ### Svelte / SvelteKit
 
-Svelte actions (`use:smoothCorners`) are inherently client-only -- they run in the browser after the element is mounted.
+Svelte actions (`use:smoothCorners`) are inherently client-only: they run in the browser after the element is mounted.
 
 For server-side path generation in a SvelteKit load function:
 

@@ -11,8 +11,8 @@
 | Per-corner radius | Yes, with per-corner `smoothing` and `preserveSmoothing` | Per-corner radius; global `cornerSmoothing` and `preserveSmoothing` |
 | Default `preserveSmoothing` | `true` | `false` |
 | Framework integrations | React, Vue, Svelte | None (path string only) |
-| Borders | Yes (inner / outer / middle, six styles, gradient fills) -- via `@lisse/core`'s `createSvgEffects` or any framework adapter | Not included; you draw your own |
-| Shadows | Yes (drop and inner, single or layered) -- via `createDropShadow` / `createSvgEffects` or adapters | Not included |
+| Borders | Yes (inner / outer / middle, six styles, gradient fills), via `@lisse/core`'s `createSvgEffects` or any framework adapter | Not included; you draw your own |
+| Shadows | Yes (drop and inner, single or layered), via `createDropShadow` / `createSvgEffects` or adapters | Not included |
 | Auto-extraction of CSS `border` / `box-shadow` | Yes, in the framework adapters | No |
 | Resize observation | Shared `ResizeObserver` via `observeResize` | You handle it |
 | TypeScript | First-class, strict | Typed |

@@ -45,7 +45,7 @@ The `parseBoxShadow` function extracts **all** shadow layers from a computed CSS
 3. Parses each layer's color (via `parseColor`) and numeric values (offsetX, offsetY, blur, spread).
 4. Returns `{ shadow?: ShadowConfig[], innerShadow?: ShadowConfig[] }` with arrays preserving CSS declaration order.
 
-This means an element with `box-shadow: 0 2px 4px #000, 0 8px 16px rgba(0,0,0,0.1), inset 0 1px 2px #000` will have all three layers extracted -- two outer and one inset -- and passed through as arrays to the effects system.
+This means an element with `box-shadow: 0 2px 4px #000, 0 8px 16px rgba(0,0,0,0.1), inset 0 1px 2px #000` will have all three layers extracted (two outer and one inset) and passed through as arrays to the effects system.
 
 ## Code Examples
 

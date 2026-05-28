@@ -25,7 +25,7 @@ The stroke is drawn at **2x the specified width** and clipped to the squircle sh
 
 ### Outer border (`outerBorder`)
 
-The stroke is drawn at **2x the specified width** and masked so only the outer half is visible. The mask uses a white `<rect>` covering the full area plus padding, with a black squircle `<path>` knockout -- this reveals only the region outside the shape.
+The stroke is drawn at **2x the specified width** and masked so only the outer half is visible. The mask uses a white `<rect>` covering the full area plus padding, with a black squircle `<path>` knockout: this reveals only the region outside the shape.
 
 **When to use:** When you want a border that sits entirely outside the element, like an outline. Content area is unaffected.
 
@@ -189,7 +189,7 @@ interface BorderConfig {
   /** Stroke width in pixels. */
   width: number;
 
-  /** Stroke color -- a hex string (e.g., "#ff0000") or a GradientConfig object. */
+  /** Stroke color: a hex string (e.g., "#ff0000") or a GradientConfig object. */
   color: string | GradientConfig;
 
   /** Stroke opacity from 0 to 1. */
@@ -213,9 +213,9 @@ interface BorderConfig {
 
 | Property | Required | Default | Notes |
 |---|---|---|---|
-| `width` | Yes | -- | Stroke width in px. For inner/outer borders the actual SVG stroke-width is `width * 2` (half is clipped/masked). For middle borders the SVG stroke-width equals `width`. |
-| `color` | Yes | -- | Hex color string or a `GradientConfig` object (linear or radial). |
-| `opacity` | Yes | -- | If `0`, the border is not rendered. |
+| `width` | Yes | N/A | Stroke width in px. For inner/outer borders the actual SVG stroke-width is `width * 2` (half is clipped/masked). For middle borders the SVG stroke-width equals `width`. |
+| `color` | Yes | N/A | Hex color string or a `GradientConfig` object (linear or radial). |
+| `opacity` | Yes | N/A | If `0`, the border is not rendered. |
 | `style` | No | `"solid"` | One of the six supported styles. |
 | `dash` | No | `width * 3` (dashed) / `0` (dotted) | Length of each dash or dot in px. A `dash` of `0` with `lineCap: "round"` produces circular dots. |
 | `gap` | No | `width * 2` | Space between dashes or dots in px. |
@@ -259,7 +259,7 @@ interface BorderConfig {
 </SmoothCorners>
 ```
 
-### Svelte -- outer dashed border with custom dash/gap
+### Svelte: outer dashed border with custom dash/gap
 
 ```svelte
 <div style="position: relative">
@@ -282,7 +282,7 @@ interface BorderConfig {
 </div>
 ```
 
-### Vue -- middle border with gradient color
+### Vue: middle border with gradient color
 
 ```vue
 <SmoothCorners
@@ -304,7 +304,7 @@ interface BorderConfig {
 </SmoothCorners>
 ```
 
-### React hook -- combining inner border with inner shadow
+### React hook: combining inner border with inner shadow
 
 ```tsx
 const ref = useRef<HTMLDivElement>(null);

@@ -8,7 +8,7 @@ This page documents every known limitation, what happens, and why.
 
 **What:** Only the top border is read (`borderTopStyle`, `borderTopWidth`, `borderTopColor`). If you have different border widths or colors on different sides, only the top values are used.
 
-**Why:** The squircle path is a single continuous curve with no distinct sides. There is no "top edge" or "left edge" in the SVG stroke -- the border is drawn as one uniform stroke around the entire path. Per-side values cannot be mapped to separate regions.
+**Why:** The squircle path is a single continuous curve with no distinct sides. There is no "top edge" or "left edge" in the SVG stroke: the border is drawn as one uniform stroke around the entire path. Per-side values cannot be mapped to separate regions.
 
 ### `border-image` not detected
 
@@ -52,7 +52,7 @@ This page documents every known limitation, what happens, and why.
 
 **What:** The `double` style only activates the knockout mask when `config.width >= 3`. Below 3px, it renders as a single solid stroke.
 
-**Why:** A double border needs space for two visible lines and a transparent gap between them. The implementation divides the width into thirds (`Math.round(width / 3)`) -- at less than 3px, the middle third (the gap) rounds to zero and the two lines merge.
+**Why:** A double border needs space for two visible lines and a transparent gap between them. The implementation divides the width into thirds (`Math.round(width / 3)`): at less than 3px, the middle third (the gap) rounds to zero and the two lines merge.
 
 ### `groove` and `ridge` shading is uniform
 
@@ -100,7 +100,7 @@ Three interaction quirks that fall out of the way `clip-path` works in the brows
 
 ### Focus outlines
 
-**What:** The browser draws `:focus-visible` outlines as part of the element's decoration, and the `clip-path` crops them at the squircle edge. On a button with `outline: 2px solid blue`, the corners of the outline disappear while the straight edges remain -- the focus ring looks chewed.
+**What:** The browser draws `:focus-visible` outlines as part of the element's decoration, and the `clip-path` crops them at the squircle edge. On a button with `outline: 2px solid blue`, the corners of the outline disappear while the straight edges remain: the focus ring looks chewed.
 
 **Why:** `clip-path` is applied after all painting, including decorations like outlines. Every descendant of the clipped element, and the clipped element's own decorations, are subject to the clip. There is no CSS flag to exempt outlines from the clip.
 
@@ -112,7 +112,7 @@ Three interaction quirks that fall out of the way `clip-path` works in the brows
 
 ### Overflowing descendants
 
-**What:** Children that paint outside the clipped bounds are cropped at the squircle edge. A tooltip popping out of a clipped card, a dropdown menu that extends past its trigger, a hover lift that expands -- all of these get cut off at the corners.
+**What:** Children that paint outside the clipped bounds are cropped at the squircle edge. A tooltip popping out of a clipped card, a dropdown menu that extends past its trigger, a hover lift that expands: all of these get cut off at the corners.
 
 **Why:** `clip-path` applies to the stacking context created by the clipped element, and every descendant paints inside that clip. There is no opt-out for individual children, unlike `overflow: hidden` which can be bypassed by `position: fixed` children in some cases.
 

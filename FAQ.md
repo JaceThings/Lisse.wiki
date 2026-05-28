@@ -2,7 +2,7 @@
 
 ## How is this different from CSS `border-radius`?
 
-CSS `border-radius` creates circular arcs -- each corner is a quarter circle. The transition from the curved corner to the straight edge is abrupt: the curve ends and the straight line begins at a sharp tangent discontinuity.
+CSS `border-radius` creates circular arcs: each corner is a quarter circle. The transition from the curved corner to the straight edge is abrupt: the curve ends and the straight line begins at a sharp tangent discontinuity.
 
 Smooth corners use superellipse-based curves that match the approach used by Figma and iOS. Each corner is composed of a circular arc *plus* cubic bezier curves that gradually ease the transition into the straight edges. The result is a shape where you cannot tell exactly where the curve ends and the straight edge begins.
 
@@ -10,7 +10,7 @@ The key formula is `p = (1 + smoothing) * radius`, which determines how far alon
 
 ## Does this work with images?
 
-Yes. The library applies CSS `clip-path: path(...)` to the element, which clips everything inside it -- backgrounds, images, videos, canvas elements, and all child elements. Any visual content within the clipped element will conform to the smooth-corner shape.
+Yes. The library applies CSS `clip-path: path(...)` to the element, which clips everything inside it: backgrounds, images, videos, canvas elements, and all child elements. Any visual content within the clipped element will conform to the smooth-corner shape.
 
 ```tsx
 <SmoothCorners corners={{ radius: 24, smoothing: 0.6 }}>
@@ -43,7 +43,7 @@ useSmoothCorners(el, options);
 <div use:smoothCorners={{ corners: { radius: $radius, smoothing: 0.6 } }}>
 ```
 
-The path math runs on every update, which is fast -- it is pure arithmetic with no DOM reads.
+The path math runs on every update, which is fast: it is pure arithmetic with no DOM reads.
 
 ## Why does the component add a wrapper div?
 
@@ -52,7 +52,7 @@ The React `<SmoothCorners>` and Vue `<SmoothCorners>` components both render a w
 To avoid the wrapper div, use the hook (React), composable (Vue), or action (Svelte) directly. You are then responsible for ensuring the parent element has `position: relative` (or any non-static position) so that SVG overlays render correctly:
 
 ```tsx
-// React -- no wrapper div
+// React: no wrapper div
 const ref = useRef<HTMLDivElement>(null);
 useSmoothCorners(ref, { radius: 20 });
 return (
@@ -64,7 +64,7 @@ return (
 
 ## Can I use this with Tailwind CSS?
 
-Yes. Smooth corners work with any styling approach. The library reads computed styles (for auto-effects) and applies `clip-path` as an inline style. CSS classes, inline styles, Tailwind utilities, CSS-in-JS -- they all work because:
+Yes. Smooth corners work with any styling approach. The library reads computed styles (for auto-effects) and applies `clip-path` as an inline style. CSS classes, inline styles, Tailwind utilities, and CSS-in-JS all work because:
 
 1. `getComputedStyle` sees the final resolved values regardless of how they were applied
 2. `clip-path` is set as an inline style, which coexists with class-based styling

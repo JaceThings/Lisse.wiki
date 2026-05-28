@@ -31,7 +31,7 @@ Safari 18.0 ([September 2024](https://webkit.org/blog/15443/news-from-wwdc24-web
 For a `framer-motion` `AnimatePresence` route that drops frames on Safari, the migration looks like this:
 
 ```tsx
-// Before -- per-frame transform on every clipped card
+// Before: per-frame transform on every clipped card
 <AnimatePresence mode="wait">
   <motion.div key={route} initial={...} animate={...} exit={...}>
     <SmoothCorners corners={{ radius: 24 }} shadow={shadow}>
@@ -40,7 +40,7 @@ For a `framer-motion` `AnimatePresence` route that drops frames on Safari, the m
   </motion.div>
 </AnimatePresence>
 
-// After -- single snapshot, browser-driven transition
+// After: single snapshot, browser-driven transition
 function navigate(nextRoute: string): void {
   if (!document.startViewTransition) {
     setRoute(nextRoute); // graceful fallback for older browsers

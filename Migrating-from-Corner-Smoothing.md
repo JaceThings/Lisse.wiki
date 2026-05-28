@@ -37,7 +37,7 @@ Most props have a direct Lisse equivalent. The main shape change is that Lisse g
 | `topRightCornerRadius` | `corners={{ topRight: ... }}` | |
 | `bottomRightCornerRadius` | `corners={{ bottomRight: ... }}` | |
 | `bottomLeftCornerRadius` | `corners={{ bottomLeft: ... }}` | |
-| `borderWidth={2}` + `background-color` on the element | `innerBorder={{ width: 2, color: "#000", opacity: 1 }}` | Lisse renders the border as an SVG overlay. You can also rely on auto-effects and keep a plain CSS `border` on the element -- Lisse will extract it. |
+| `borderWidth={2}` + `background-color` on the element | `innerBorder={{ width: 2, color: "#000", opacity: 1 }}` | Lisse renders the border as an SVG overlay. You can also rely on auto-effects and keep a plain CSS `border` on the element, and Lisse will extract it. |
 | `as="a"` | `as="a"` | Both support a polymorphic tag. Lisse additionally offers `asChild` for merging onto an existing child. |
 | Gradient border via `background: linear-gradient(...)` | `innerBorder={{ color: { type: "linear", angle: 135, stops: [...] }, ... }}` | Lisse takes a typed `GradientConfig`; `corner-smoothing` borrows the CSS `background`. |
 | `squircleObserver(element, options)` | `generatePath` / `generateClipPath` + `observeResize` from `@lisse/core` | Lisse exposes the pieces separately so you can pick DOM-free path generation for SSR. |

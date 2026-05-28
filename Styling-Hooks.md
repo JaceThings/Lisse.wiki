@@ -25,5 +25,5 @@ If the element is `display: none` or has zero size at mount, `data-state` stays 
 
 ## See also
 
-- [[How It Works]] -- rendering pipeline, the `ResizeObserver` batching pattern
-- [[SSR Support]] -- the `data-state="pending"` case during server rendering and hydration
+- [[How It Works]]: rendering pipeline, the `ResizeObserver` batching pattern
+- [[SSR Support]]: the `data-state="pending"` case during server rendering and hydration

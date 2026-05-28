@@ -23,7 +23,7 @@ export type SmoothCornerOptions = UniformCornerOptions | PerCornerConfig;
 
 ## UniformCornerOptions
 
-Uniform corner options -- all corners share the same values.
+Uniform corner options: all corners share the same values.
 
 ```ts
 export interface UniformCornerOptions {
@@ -35,7 +35,7 @@ export interface UniformCornerOptions {
 
 | Field              | Type      | Default | Description                                                       |
 |--------------------|-----------|---------|-------------------------------------------------------------------|
-| `radius`           | `number`  | --      | Corner radius in pixels. Required.                                |
+| `radius`           | `number`  | N/A      | Corner radius in pixels. Required.                                |
 | `smoothing`        | `number`  | `0.6`   | Smoothing amount from `0` (sharp) to `1` (maximum).               |
 | `preserveSmoothing`| `boolean` | `true`  | When true, preserves smoothing even when space is limited.        |
 
@@ -77,7 +77,7 @@ export interface CornerConfig {
 
 | Field              | Type      | Default | Description                                                       |
 |--------------------|-----------|---------|-------------------------------------------------------------------|
-| `radius`           | `number`  | --      | Corner radius in pixels. Required.                                |
+| `radius`           | `number`  | N/A      | Corner radius in pixels. Required.                                |
 | `smoothing`        | `number`  | `0.6`   | Smoothing amount from `0` (sharp) to `1` (maximum).               |
 | `preserveSmoothing`| `boolean` | `true`  | When true, preserves smoothing even when space is limited.        |
 
@@ -97,8 +97,8 @@ export interface GradientStop {
 
 | Field     | Type     | Default | Description                                  |
 |-----------|----------|---------|----------------------------------------------|
-| `offset`  | `number` | --      | Position of the stop, from `0` to `1`.       |
-| `color`   | `string` | --      | Hex color string (e.g. `"#ff0000"`).         |
+| `offset`  | `number` | N/A      | Position of the stop, from `0` to `1`.       |
+| `color`   | `string` | N/A      | Hex color string (e.g. `"#ff0000"`).         |
 | `opacity` | `number` | `1`     | Opacity of the stop, from `0` to `1`.        |
 
 ---
@@ -117,9 +117,9 @@ export interface LinearGradientConfig {
 
 | Field   | Type              | Default | Description                                                        |
 |---------|-------------------|---------|--------------------------------------------------------------------|
-| `type`  | `"linear"`        | --      | Discriminant. Must be `"linear"`.                                  |
+| `type`  | `"linear"`        | N/A      | Discriminant. Must be `"linear"`.                                  |
 | `angle` | `number`          | `0`     | Angle in degrees (CSS convention). `0` means bottom-to-top.        |
-| `stops` | `GradientStop[]`  | --      | Array of color stops defining the gradient. Required.              |
+| `stops` | `GradientStop[]`  | N/A      | Array of color stops defining the gradient. Required.              |
 
 ---
 
@@ -139,17 +139,17 @@ export interface RadialGradientConfig {
 
 | Field   | Type              | Default | Description                                                        |
 |---------|-------------------|---------|--------------------------------------------------------------------|
-| `type`  | `"radial"`        | --      | Discriminant. Must be `"radial"`.                                  |
+| `type`  | `"radial"`        | N/A      | Discriminant. Must be `"radial"`.                                  |
 | `cx`    | `number`          | `0.5`   | Horizontal center of the gradient, `0`-`1` relative to the element.|
 | `cy`    | `number`          | `0.5`   | Vertical center of the gradient, `0`-`1` relative to the element.  |
 | `r`     | `number`          | `0.5`   | Radius of the gradient, `0`-`1` relative to the element.           |
-| `stops` | `GradientStop[]`  | --      | Array of color stops defining the gradient. Required.              |
+| `stops` | `GradientStop[]`  | N/A      | Array of color stops defining the gradient. Required.              |
 
 ---
 
 ## GradientConfig
 
-Union type for gradient configurations -- either linear or radial. Discriminated by the `type` field.
+Union type for gradient configurations: either linear or radial. Discriminated by the `type` field.
 
 ```ts
 export type GradientConfig = LinearGradientConfig | RadialGradientConfig;
@@ -199,9 +199,9 @@ export interface BorderConfig {
 
 | Field     | Type                          | Default                                              | Description                                                   |
 |-----------|-------------------------------|------------------------------------------------------|---------------------------------------------------------------|
-| `width`   | `number`                      | --                                                   | Stroke width in pixels. Required.                             |
-| `color`   | `string \| GradientConfig`    | --                                                   | Stroke color as a hex string or a gradient config. Required.  |
-| `opacity` | `number`                      | --                                                   | Stroke opacity, `0` to `1`. Required.                         |
+| `width`   | `number`                      | N/A                                                   | Stroke width in pixels. Required.                             |
+| `color`   | `string \| GradientConfig`    | N/A                                                   | Stroke color as a hex string or a gradient config. Required.  |
+| `opacity` | `number`                      | N/A                                                   | Stroke opacity, `0` to `1`. Required.                         |
 | `style`   | `BorderStyle`                 | `"solid"`                                            | Border line style.                                            |
 | `dash`    | `number`                      | `width * 3` (dashed) / `0` (dotted)                 | Custom dash length for dashed/dotted styles.                  |
 | `gap`     | `number`                      | `width * 2`                                          | Custom gap length for dashed/dotted styles.                   |
@@ -226,12 +226,12 @@ export interface ShadowConfig {
 
 | Field     | Type     | Default | Description                                          |
 |-----------|----------|---------|------------------------------------------------------|
-| `offsetX` | `number` | --      | Horizontal offset in pixels. Required.               |
-| `offsetY` | `number` | --      | Vertical offset in pixels. Required.                 |
-| `blur`    | `number` | --      | Blur radius in pixels. Required.                     |
-| `spread`  | `number` | --      | Spread distance in pixels. Required.                 |
-| `color`   | `string` | --      | Shadow color as a hex string. Required.              |
-| `opacity` | `number` | --      | Shadow opacity, `0` to `1`. Required.                |
+| `offsetX` | `number` | N/A      | Horizontal offset in pixels. Required.               |
+| `offsetY` | `number` | N/A      | Vertical offset in pixels. Required.                 |
+| `blur`    | `number` | N/A      | Blur radius in pixels. Required.                     |
+| `spread`  | `number` | N/A      | Spread distance in pixels. Required.                 |
+| `color`   | `string` | N/A      | Shadow color as a hex string. Required.              |
+| `opacity` | `number` | N/A      | Shadow opacity, `0` to `1`. Required.                |
 
 ---
 
@@ -275,7 +275,7 @@ export interface SvgEffectsHandle {
 | Method    | Parameters                                                                        | Description                                                                         |
 |-----------|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | `update`  | `options: SmoothCornerOptions, effects: EffectsConfig, width: number, height: number` | Re-renders all border and inner shadow SVG elements for the given dimensions and options. |
-| `destroy` | --                                                                                | Removes the SVG overlay from the DOM.                                               |
+| `destroy` | N/A                                                                                | Removes the SVG overlay from the DOM.                                               |
 
 ---
 
@@ -295,7 +295,7 @@ export interface DropShadowHandle {
 | Method    | Parameters                                                                                        | Description                                                                         |
 |-----------|---------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | `update`  | `options: SmoothCornerOptions, shadow: ShadowConfig \| ShadowConfig[], width: number, height: number` | Re-renders drop shadow paths (spread-adjusted) with blur filters for the given dimensions. |
-| `destroy` | --                                                                                                | Removes the shadow SVG from the DOM.                                                |
+| `destroy` | N/A                                                                                                | Removes the shadow SVG from the DOM.                                                |
 
 ---
 

@@ -1,6 +1,6 @@
 # Shadow Effects
 
-Lisse provides two shadow types -- **drop shadow** (outer) and **inner shadow** -- both rendered as SVG elements that follow the squircle path precisely. Unlike CSS `box-shadow`, these shadows conform to the smooth-cornered shape rather than the browser's rectangular border-radius.
+Lisse provides two shadow types: **drop shadow** (outer) and **inner shadow**, both rendered as SVG elements that follow the squircle path precisely. Unlike CSS `box-shadow`, these shadows conform to the smooth-cornered shape rather than the browser's rectangular border-radius.
 
 ## ShadowConfig
 

@@ -130,7 +130,7 @@ The composable is fully reactive: options and effects can be `Ref` or `computed`
 
 ## Svelte: `smoothCorners` action
 
-Svelte provides only an **action** -- there is no component wrapper. This is a deliberate design choice: Svelte actions are the idiomatic way to attach DOM behaviour to existing elements. They introduce no wrapper div and no extra component overhead.
+Svelte provides only an **action**: there is no component wrapper. This is a deliberate design choice: Svelte actions are the idiomatic way to attach DOM behaviour to existing elements. They introduce no wrapper div and no extra component overhead.
 
 ### Basic usage
 
@@ -209,4 +209,4 @@ Like the other frameworks, `autoEffects` defaults to `true`. CSS `border` and `b
 
 - **Use the component** when you want the simplest possible API and an extra wrapper div is acceptable.
 - **Use the hook/composable/action** when you need the smooth-cornered element to be a direct child in a flex/grid layout, or when you need to attach the SVG effects to a specific ancestor element.
-- **In Svelte**, the action is your only option -- and it is the best option. No wrapper overhead, idiomatic API, and full reactivity through Svelte's built-in action update mechanism.
+- **In Svelte**, the action is your only option, and it is the best option. No wrapper overhead, idiomatic API, and full reactivity through Svelte's built-in action update mechanism.

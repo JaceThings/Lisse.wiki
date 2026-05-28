@@ -21,14 +21,14 @@ The dominant driver of cost is whether effects are drawn. An instance without an
 
 The tables below give the mean wall-clock time per operation across four effect configurations. Columns:
 
-- `auto eff=none` -- `autoEffects` on, no explicit effect props.
-- `auto eff=border` -- `autoEffects` on, with an `innerBorder` prop.
-- `manual eff=none` -- `autoEffects={false}`, no effect props.
-- `manual eff=border` -- `autoEffects={false}`, with an `innerBorder` prop.
+- `auto eff=none`: `autoEffects` on, no explicit effect props.
+- `auto eff=border`: `autoEffects` on, with an `innerBorder` prop.
+- `manual eff=none`: `autoEffects={false}`, no effect props.
+- `manual eff=border`: `autoEffects={false}`, with an `innerBorder` prop.
 
-These are **JS costs only** -- path generation, React commits, SVG overlay syncs. They do not include browser paint, compositing, or GPU work. Treat them as relative comparisons ("effects cost ~5x the bare path") rather than frame budgets.
+These are **JS costs only**: path generation, React commits, SVG overlay syncs. They do not include browser paint, compositing, or GPU work. Treat them as relative comparisons ("effects cost ~5x the bare path") rather than frame budgets.
 
-### Mount -- initial render + first sync
+### Mount: initial render + first sync
 
 | n | auto eff=none | auto eff=border | manual eff=none | manual eff=border |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ These are **JS costs only** -- path generation, React commits, SVG overlay syncs
 | **100** | 15.0 ms | 85.6 ms | 4.89 ms | 56.2 ms |
 | **500** | 142 ms | 1601 ms | 25.1 ms | 898 ms |
 
-### Resize -- single ResizeObserver callback tick
+### Resize: single ResizeObserver callback tick
 
 | n | auto eff=none | auto eff=border | manual eff=none | manual eff=border |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ These are **JS costs only** -- path generation, React commits, SVG overlay syncs
 | **100** | 1.64 ms | 4.82 ms | 1.03 ms | 4.02 ms |
 | **500** | 8.39 ms | 31.1 ms | 5.32 ms | 27.0 ms |
 
-### Update -- one `corners.radius` prop change
+### Update: one `corners.radius` prop change
 
 | n | auto eff=none | auto eff=border | manual eff=none | manual eff=border |
 |---|---|---|---|---|
@@ -60,17 +60,17 @@ These are **JS costs only** -- path generation, React commits, SVG overlay syncs
 
 ## Reading the numbers
 
-- **Effects dominate.** Adding an `innerBorder` takes a bare `auto eff=none` mount at 100 instances from 15 ms to 86 ms -- roughly 5.7x. Every row shows the same pattern: effects cost about 5x the bare-clip path at every instance count. If you do not need a shadow or border at a given breakpoint, disable them.
+- **Effects dominate.** Adding an `innerBorder` takes a bare `auto eff=none` mount at 100 instances from 15 ms to 86 ms, roughly 5.7x. Every row shows the same pattern: effects cost about 5x the bare-clip path at every instance count. If you do not need a shadow or border at a given breakpoint, disable them.
 - **`autoEffects={false}` is free.** At every instance count, `manual eff=none` is the cheapest mount path because there is no `extractAndStripEffects` call. For elements you know have no CSS `border` or `box-shadow` to extract, pass `autoEffects={false}` explicitly.
 - **Resize scales linearly.** The resize column doubles roughly every time the instance count doubles. A list with 500 live instances will spend 5-30 ms per window-resize tick on Lisse work alone, before paint.
-- **Updates are cheap relative to mount.** A `corners.radius` change at 100 instances costs 2.4 ms (no effects) or 5.8 ms (with effects) -- about a sixth of the mount cost because the React commit is smaller and the SVG overlay is recycled rather than created.
+- **Updates are cheap relative to mount.** A `corners.radius` change at 100 instances costs 2.4 ms (no effects) or 5.8 ms (with effects), about a sixth of the mount cost because the React commit is smaller and the SVG overlay is recycled rather than created.
 
 ## Rules of thumb
 
 - **Above ~50 live instances, virtualise.** Use react-window / vue-virtual-scroller / svelte-virtual-list. Only the visible rows need clip-paths; the rest can wait.
 - **Above ~50 live instances with effects, reconsider.** If you genuinely need borders or shadows on 500+ elements, expect 30+ ms per resize tick and 1.6 seconds for the initial mount. Options: (a) disable effects on all but the top few rows; (b) pre-compute the path once and apply the same `clip-path` value to siblings; (c) use `@lisse/core`'s `generateClipPath` directly to bypass the overlay pipeline.
 - **`autoEffects={false}` where CSS doesn't carry border or shadow.** Saves one `getComputedStyle` + strip cycle per mount. Measurable in cold-mount benchmarks at any count.
-- **Keep the `corners` prop referentially stable.** The hook JSON-stringifies it to skip unnecessary re-syncs, so identity churn only pays the stringify cost -- but object re-creation per render still triggers a stringify at every parent render. Memoise at the call site for very hot paths.
+- **Keep the `corners` prop referentially stable.** The hook JSON-stringifies it to skip unnecessary re-syncs, so identity churn only pays the stringify cost, but object re-creation per render still triggers a stringify at every parent render. Memoise at the call site for very hot paths.
 - **Resize storms are rare.** In practice, browser resize fires at most once per frame (the shared observer collapses bursts via rAF). The 500-instance numbers are worst-case; typical UX is much lighter.
 
 ## Re-running

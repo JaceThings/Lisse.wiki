@@ -4,7 +4,7 @@ This guide covers installation and basic usage of Lisse across all supported fra
 
 ## Installation
 
-Install the package for your framework of choice. Each framework package includes `@lisse/core` as a dependency -- you do not need to install core separately.
+Install the package for your framework of choice. Each framework package includes `@lisse/core` as a dependency, so you do not need to install core separately.
 
 ### React
 
@@ -117,7 +117,7 @@ function Cta() {
 }
 ```
 
-`asChild` makes the component merge its own props onto the single child element instead of rendering its own wrapper. Class names merge (parent first, child second). Event handlers compose -- the child's handler runs first, then the parent's. When `asChild` is true, the `as` prop is ignored.
+`asChild` makes the component merge its own props onto the single child element instead of rendering its own wrapper. Class names merge (parent first, child second). Event handlers compose: the child's handler runs first, then the parent's. When `asChild` is true, the `as` prop is ignored.
 
 ### Hook
 
@@ -282,7 +282,7 @@ useSmoothCorners(el, { radius: radius.value, smoothing: 0.6 }, {
 
 ## Svelte
 
-The Svelte package exports the `smoothCorners` action. Svelte does not use a component wrapper -- the action is applied directly to elements via `use:`.
+The Svelte package exports the `smoothCorners` action. Svelte does not use a component wrapper: the action is applied directly to elements via `use:`.
 
 **Basic usage:**
 
@@ -392,7 +392,7 @@ The core package provides a `/path` subpath export that excludes all DOM-depende
 ```ts
 import { generatePath, generateClipPath } from "@lisse/core/path";
 
-// Safe to call in any environment -- no DOM required
+// Safe to call in any environment: no DOM required
 const d = generatePath(300, 200, { radius: 40, smoothing: 0.6 });
 const clipPath = generateClipPath(300, 200, { radius: 40 });
 ```
@@ -423,7 +423,7 @@ import type {
 The framework packages re-export all core types for convenience:
 
 ```ts
-// These all work -- pick whichever package you already depend on
+// These all work: pick whichever package you already depend on
 import type { BorderConfig } from "@lisse/react";
 import type { ShadowConfig } from "@lisse/vue";
 import type { EffectsConfig } from "@lisse/svelte";
@@ -433,8 +433,8 @@ import type { EffectsConfig } from "@lisse/svelte";
 
 ## Next steps
 
-- [[Which API Should I Use]] -- Guidance on choosing between the component and hook/composable/action APIs
-- [[Border Effects]] -- Inner, outer, and middle borders with 6 style variants
-- [[Shadow Effects]] -- Drop shadows and inner shadows
-- [[Auto Effects]] -- How CSS borders and box-shadows are automatically extracted
-- [[API Reference]] -- Complete function and type reference
+- [[Which API Should I Use]]: Guidance on choosing between the component and hook/composable/action APIs
+- [[Border Effects]]: Inner, outer, and middle borders with 6 style variants
+- [[Shadow Effects]]: Drop shadows and inner shadows
+- [[Auto Effects]]: How CSS borders and box-shadows are automatically extracted
+- [[API Reference]]: Complete function and type reference
