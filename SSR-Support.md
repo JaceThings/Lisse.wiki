@@ -18,12 +18,6 @@ The `path` export contains all pure-math functions and types:
 | `generateClipPath(width, height, options)` | Returns a CSS `path("...")` value |
 | `getPathParamsForCorner(params)` | Computes bezier/arc params for one corner |
 | `distributeAndNormalize(rect)` | Distributes radius budgets across corners |
-| `getSVGPathFromPathParams(input)` | Assembles the final SVG path `d` string |
-| `toRadians(degrees)` | Converts degrees to radians |
-| `rounded` | Tagged template literal that rounds numeric values to 4 decimal places |
-| `SVG_NS` | The SVG namespace URI string |
-| `nextUid()` | Incrementing unique ID counter |
-| `hexToRgb(hex)` | Converts hex color to `rgb()` string |
 | `DEFAULT_SHADOW` | A `ShadowConfig` with all values zeroed out |
 | `DEFAULT_SMOOTHING` | `0.6` |
 | `DEFAULT_PRESERVE_SMOOTHING` | `true` |

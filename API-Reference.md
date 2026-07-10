@@ -46,12 +46,6 @@ Distribute per-corner radii across a rectangle, clamping when adjacent corners e
 **Parameters:** `RoundedRectangle`
 **Returns:** `NormalizedCorners`
 
-### `getSVGPathFromPathParams(input)`
-
-Assemble an SVG path string from four corners' computed parameters.
-
-**Returns:** `string`
-
 ## SVG Effects
 
 ### `createSvgEffects(anchor)`
@@ -174,24 +168,6 @@ Default preserveSmoothing value: `true`.
 ### `DEFAULT_SHADOW`
 
 A `ShadowConfig` with all values zeroed out (invisible shadow). Used as a fallback.
-
-## Utilities
-
-### `toRadians(degrees)`
-
-Convert degrees to radians.
-
-### `rounded`
-
-Tagged template literal that rounds interpolated numbers to 4 decimal places. Used internally for SVG path precision.
-
-### `hexToRgb(hex)`
-
-Convert a hex color (3 or 6 digit) to an `rgb()` CSS string.
-
-### `darkenHex(hex)`
-
-Darken a hex color by multiplying each RGB channel by 2/3. Used for groove/ridge border styles.
 
 ## Types
 
